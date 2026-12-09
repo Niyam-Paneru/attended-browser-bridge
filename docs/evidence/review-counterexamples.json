@@ -1,0 +1,66 @@
+{
+  "candidate": "4852eedd7ffdbd7bd526c019cce125a1a2159ee8",
+  "results": [
+    {
+      "check": "mismatch injection cannot collide",
+      "summary": "Intentionally mismatched readback",
+      "stateAfterMismatch": "ambiguous",
+      "finalState": "committed",
+      "counts": {
+        "targetPosts": 1,
+        "savedTickets": 1,
+        "rejectedTickets": 0,
+        "duplicateRequests": 0
+      }
+    },
+    {
+      "check": "mismatch injection cannot collide",
+      "summary": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "stateAfterMismatch": "ambiguous",
+      "finalState": "committed",
+      "counts": {
+        "targetPosts": 1,
+        "savedTickets": 1,
+        "rejectedTickets": 0,
+        "duplicateRequests": 0
+      }
+    },
+    {
+      "check": "mismatch injection cannot collide",
+      "summary": "नेपाली 😀 [injected mismatch]",
+      "stateAfterMismatch": "ambiguous",
+      "finalState": "committed",
+      "counts": {
+        "targetPosts": 1,
+        "savedTickets": 1,
+        "rejectedTickets": 0,
+        "duplicateRequests": 0
+      }
+    },
+    {
+      "check": "post-write acknowledgement failure is a storage error",
+      "status": 503,
+      "error": "storage_unavailable",
+      "counts": {
+        "targetPosts": 1,
+        "savedTickets": 1,
+        "rejectedTickets": 0,
+        "duplicateRequests": 0
+      },
+      "ackPresent": true,
+      "transportFailureEvent": false
+    },
+    {
+      "check": "rejection resolution disk failure surfaces accurately",
+      "status": 503,
+      "error": "storage_unavailable",
+      "counts": {
+        "targetPosts": 1,
+        "savedTickets": 0,
+        "rejectedTickets": 1,
+        "duplicateRequests": 0
+      },
+      "stateBeforeRecovery": "ambiguous"
+    }
+  ]
+}

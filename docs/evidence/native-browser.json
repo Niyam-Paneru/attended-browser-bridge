@@ -1,0 +1,2044 @@
+{
+  "verifiedAt": "2026-12-09T11:02:15.752Z",
+  "node": "v24.22.3",
+  "platform": "linux/x64",
+  "chromium": "158.0.8127.0",
+  "driver": "Playwright / real Chromium, new process per execution",
+  "target": "isolated 127.0.0.1 synthetic ticket application",
+  "scenarios": [
+    {
+      "scenario": "confirmed + duplicate restart",
+      "result": "PASS",
+      "requests": 1,
+      "stored": 1,
+      "rejected": 0,
+      "explanation": "201, matching readback, new process blocks duplicate"
+    },
+    {
+      "scenario": "explicit rejection",
+      "result": "PASS",
+      "requests": 1,
+      "stored": 0,
+      "rejected": 1,
+      "explanation": "422 and matching explicit rejection, no retry"
+    },
+    {
+      "scenario": "acknowledged but not confirmed",
+      "result": "PASS",
+      "requests": 1,
+      "stored": 1,
+      "rejected": 0,
+      "explanation": "201 plus failed readback is unresolved; restart verifies, never submits"
+    },
+    {
+      "scenario": "lost response + interrupted process",
+      "result": "PASS",
+      "requests": 1,
+      "stored": 1,
+      "rejected": 0,
+      "explanation": "Chromium reports failure; durable server record exists; executor exits 71 before readback"
+    },
+    {
+      "scenario": "restart during readback outage",
+      "result": "PASS",
+      "requests": 1,
+      "stored": 1,
+      "rejected": 0,
+      "explanation": "new PID, 503, no POST, still unresolved"
+    },
+    {
+      "scenario": "wrong-record readback",
+      "result": "PASS",
+      "requests": 1,
+      "stored": 1,
+      "rejected": 0,
+      "explanation": "200 with wrong business payload does not establish success"
+    },
+    {
+      "scenario": "reconcile without retry",
+      "result": "PASS",
+      "requests": 1,
+      "stored": 1,
+      "rejected": 0,
+      "explanation": "matching readback confirms existing effect; another restart still blocks replay"
+    },
+    {
+      "scenario": "transport failure + absent record",
+      "result": "PASS",
+      "requests": 1,
+      "stored": 0,
+      "rejected": 0,
+      "explanation": "negative lookup stays unresolved; restart does not replay"
+    },
+    {
+      "scenario": "stale",
+      "result": "PASS",
+      "requests": 0,
+      "stored": 0,
+      "rejected": 0,
+      "explanation": "snapshot_revision_stale; no intent or POST"
+    },
+    {
+      "scenario": "expired",
+      "result": "PASS",
+      "requests": 0,
+      "stored": 0,
+      "rejected": 0,
+      "explanation": "grant_expired; no intent or POST"
+    },
+    {
+      "scenario": "wrong-origin",
+      "result": "PASS",
+      "requests": 0,
+      "stored": 0,
+      "rejected": 0,
+      "explanation": "origin_not_allowed; no intent or POST"
+    },
+    {
+      "scenario": "navigate",
+      "result": "PASS",
+      "requests": 0,
+      "stored": 0,
+      "rejected": 0,
+      "explanation": "unexpected_navigation after intent; held for review even after restart"
+    },
+    {
+      "scenario": "late-expiry",
+      "result": "PASS",
+      "requests": 0,
+      "stored": 0,
+      "rejected": 0,
+      "explanation": "grant_expired after intent; held for review even after restart"
+    },
+    {
+      "scenario": "late-stale",
+      "result": "PASS",
+      "requests": 0,
+      "stored": 0,
+      "rejected": 0,
+      "explanation": "page_changed_after_intent after intent; held for review even after restart"
+    }
+  ],
+  "executions": [
+    {
+      "ticketId": "case-normal",
+      "pid": 29,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814147312,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ready_for_single_write",
+      "network": {
+        "response": 201
+      },
+      "relay": {
+        "response": 201
+      },
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "status": 200,
+        "state": "saved",
+        "ticketId": "case-normal",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        },
+        {
+          "kind": "dispatch_boundary"
+        },
+        {
+          "kind": "response_observed",
+          "httpStatus": 201
+        },
+        {
+          "kind": "effect_commit"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-normal",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-normal",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": null,
+      "final": "committed",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      },
+      "finalServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-normal"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-normal",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-normal",
+            "found": true
+          }
+        ]
+      }
+    },
+    {
+      "ticketId": "case-normal",
+      "pid": 113,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814148399,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "already_committed",
+      "network": null,
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": null,
+      "journal": [
+        {
+          "kind": "effect_intent"
+        },
+        {
+          "kind": "dispatch_boundary"
+        },
+        {
+          "kind": "response_observed",
+          "httpStatus": 201
+        },
+        {
+          "kind": "effect_commit"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-normal",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-normal",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": null,
+      "final": "committed",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-normal"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-normal",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-normal",
+            "found": true
+          }
+        ]
+      },
+      "finalServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-normal"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-normal",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-normal",
+            "found": true
+          }
+        ]
+      }
+    },
+    {
+      "ticketId": "case-rejected",
+      "pid": 197,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=reject",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814149196,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ready_for_single_write",
+      "network": {
+        "response": 422
+      },
+      "relay": {
+        "response": 422
+      },
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "status": 200,
+        "state": "rejected",
+        "ticketId": "case-rejected",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        },
+        {
+          "kind": "dispatch_boundary"
+        },
+        {
+          "kind": "response_observed",
+          "httpStatus": 422
+        },
+        {
+          "kind": "effect_reject"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=reject",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-rejected",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=reject",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-rejected",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": null,
+      "final": "rejected",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      },
+      "finalServer": {
+        "requests": 1,
+        "stored": 0,
+        "rejected": 1,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-rejected"
+          },
+          {
+            "event": "rejected",
+            "ticketId": "case-rejected",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-rejected",
+            "found": true
+          }
+        ]
+      }
+    },
+    {
+      "ticketId": "case-rejected",
+      "pid": 279,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=reject",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814150382,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "already_rejected",
+      "network": null,
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": null,
+      "journal": [
+        {
+          "kind": "effect_intent"
+        },
+        {
+          "kind": "dispatch_boundary"
+        },
+        {
+          "kind": "response_observed",
+          "httpStatus": 422
+        },
+        {
+          "kind": "effect_reject"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=reject",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-rejected",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=reject",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-rejected",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": null,
+      "final": "rejected",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 1,
+        "stored": 0,
+        "rejected": 1,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-rejected"
+          },
+          {
+            "event": "rejected",
+            "ticketId": "case-rejected",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-rejected",
+            "found": true
+          }
+        ]
+      },
+      "finalServer": {
+        "requests": 1,
+        "stored": 0,
+        "rejected": 1,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-rejected"
+          },
+          {
+            "event": "rejected",
+            "ticketId": "case-rejected",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-rejected",
+            "found": true
+          }
+        ]
+      }
+    },
+    {
+      "ticketId": "case-ack-only",
+      "pid": 365,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814151349,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ready_for_single_write",
+      "network": {
+        "response": 201
+      },
+      "relay": {
+        "response": 201
+      },
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "status": 503,
+        "state": "unavailable"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        },
+        {
+          "kind": "dispatch_boundary"
+        },
+        {
+          "kind": "response_observed",
+          "httpStatus": 201
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-ack-only",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-ack-only",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": null,
+      "final": "ambiguous",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      },
+      "finalServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-ack-only"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-ack-only",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "readback_unavailable",
+            "ticketId": "case-ack-only"
+          }
+        ]
+      }
+    },
+    {
+      "ticketId": "case-ack-only",
+      "pid": 447,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814152348,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ambiguous",
+      "network": null,
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "status": 200,
+        "state": "saved",
+        "ticketId": "case-ack-only",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        },
+        {
+          "kind": "dispatch_boundary"
+        },
+        {
+          "kind": "response_observed",
+          "httpStatus": 201
+        },
+        {
+          "kind": "effect_commit"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-ack-only",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-ack-only",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": "manual_verification_required",
+      "final": "committed",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-ack-only"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-ack-only",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "readback_unavailable",
+            "ticketId": "case-ack-only"
+          }
+        ]
+      },
+      "finalServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-ack-only"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-ack-only",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "readback_unavailable",
+            "ticketId": "case-ack-only"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-ack-only",
+            "found": true
+          }
+        ]
+      }
+    },
+    {
+      "ticketId": "case-lost",
+      "pid": 529,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814153222,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ready_for_single_write",
+      "network": {
+        "failure": "net::ERR_FAILED"
+      },
+      "relay": {
+        "failure": "Error",
+        "detail": "route.fetch: socket hang up"
+      },
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": null,
+      "journal": [
+        {
+          "kind": "effect_intent"
+        },
+        {
+          "kind": "dispatch_boundary"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-lost",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-lost",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": null,
+      "final": "ambiguous",
+      "exitCode": 71,
+      "initialServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      },
+      "finalServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-lost",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "response_dropped_after_save",
+            "ticketId": "case-lost"
+          }
+        ]
+      }
+    },
+    {
+      "ticketId": "case-lost",
+      "pid": 620,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814154124,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ambiguous",
+      "network": null,
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "status": 503,
+        "state": "unavailable"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        },
+        {
+          "kind": "dispatch_boundary"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-lost",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-lost",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": "manual_verification_required",
+      "final": "ambiguous",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-lost",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "response_dropped_after_save",
+            "ticketId": "case-lost"
+          }
+        ]
+      },
+      "finalServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-lost",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "response_dropped_after_save",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "readback_unavailable",
+            "ticketId": "case-lost"
+          }
+        ]
+      }
+    },
+    {
+      "ticketId": "case-lost",
+      "pid": 703,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814154911,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ambiguous",
+      "network": null,
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "status": 200,
+        "state": "mismatch"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        },
+        {
+          "kind": "dispatch_boundary"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-lost",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-lost",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": "manual_verification_required",
+      "final": "ambiguous",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-lost",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "response_dropped_after_save",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "readback_unavailable",
+            "ticketId": "case-lost"
+          }
+        ]
+      },
+      "finalServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-lost",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "response_dropped_after_save",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "readback_unavailable",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-lost",
+            "found": true
+          }
+        ]
+      }
+    },
+    {
+      "ticketId": "case-lost",
+      "pid": 786,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814155723,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ambiguous",
+      "network": null,
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "status": 200,
+        "state": "saved",
+        "ticketId": "case-lost",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        },
+        {
+          "kind": "dispatch_boundary"
+        },
+        {
+          "kind": "effect_commit"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-lost",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-lost",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": "manual_verification_required",
+      "final": "committed",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-lost",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "response_dropped_after_save",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "readback_unavailable",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-lost",
+            "found": true
+          }
+        ]
+      },
+      "finalServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-lost",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "response_dropped_after_save",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "readback_unavailable",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-lost",
+            "found": true
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-lost",
+            "found": true
+          }
+        ]
+      }
+    },
+    {
+      "ticketId": "case-lost",
+      "pid": 869,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814156707,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "already_committed",
+      "network": null,
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": null,
+      "journal": [
+        {
+          "kind": "effect_intent"
+        },
+        {
+          "kind": "dispatch_boundary"
+        },
+        {
+          "kind": "effect_commit"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-lost",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-after",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-lost",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": null,
+      "final": "committed",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-lost",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "response_dropped_after_save",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "readback_unavailable",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-lost",
+            "found": true
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-lost",
+            "found": true
+          }
+        ]
+      },
+      "finalServer": {
+        "requests": 1,
+        "stored": 1,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "saved",
+            "ticketId": "case-lost",
+            "summary": "Synthetic support ticket: reset notifications"
+          },
+          {
+            "event": "response_dropped_after_save",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "readback_unavailable",
+            "ticketId": "case-lost"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-lost",
+            "found": true
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-lost",
+            "found": true
+          }
+        ]
+      }
+    },
+    {
+      "ticketId": "case-unknown",
+      "pid": 954,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-before",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814157470,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ready_for_single_write",
+      "network": {
+        "failure": "net::ERR_FAILED"
+      },
+      "relay": {
+        "failure": "Error",
+        "detail": "route.fetch: socket hang up"
+      },
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "status": 200,
+        "state": "not_found"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        },
+        {
+          "kind": "dispatch_boundary"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-before",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-unknown",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-before",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-unknown",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": null,
+      "final": "ambiguous",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      },
+      "finalServer": {
+        "requests": 1,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-unknown"
+          },
+          {
+            "event": "response_dropped_before_save",
+            "ticketId": "case-unknown"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-unknown",
+            "found": false
+          }
+        ]
+      }
+    },
+    {
+      "ticketId": "case-unknown",
+      "pid": 1047,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-before",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814158312,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ambiguous",
+      "network": null,
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "status": 200,
+        "state": "not_found"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        },
+        {
+          "kind": "dispatch_boundary"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-before",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-unknown",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=drop-before",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-unknown",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": "manual_verification_required",
+      "final": "ambiguous",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 1,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-unknown"
+          },
+          {
+            "event": "response_dropped_before_save",
+            "ticketId": "case-unknown"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-unknown",
+            "found": false
+          }
+        ]
+      },
+      "finalServer": {
+        "requests": 1,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": [
+          {
+            "event": "post_received",
+            "ticketId": "case-unknown"
+          },
+          {
+            "event": "response_dropped_before_save",
+            "ticketId": "case-unknown"
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-unknown",
+            "found": false
+          },
+          {
+            "event": "readback",
+            "ticketId": "case-unknown",
+            "found": false
+          }
+        ]
+      }
+    },
+    {
+      "ticketId": "case-stale",
+      "pid": 1130,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814159125,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "snapshot",
+      "network": null,
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": null,
+      "journal": [],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-stale",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 2,
+        "action": "/submit",
+        "ticketId": "case-stale",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": "snapshot_revision_stale",
+      "final": "denied",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      },
+      "finalServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      }
+    },
+    {
+      "ticketId": "case-expired",
+      "pid": 1212,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": false,
+        "expiresAt": 1796814130137,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "policy",
+      "network": null,
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": null,
+      "journal": [],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-expired",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-expired",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": "grant_expired",
+      "final": "denied",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      },
+      "finalServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      }
+    },
+    {
+      "ticketId": "case-wrong-origin",
+      "pid": 1294,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": false,
+        "expiresAt": 1796814160826,
+        "origins": [
+          "http://127.0.0.1:1"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "policy",
+      "network": null,
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": null,
+      "journal": [],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-wrong-origin",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-wrong-origin",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": "origin_not_allowed",
+      "final": "denied",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      },
+      "finalServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      }
+    },
+    {
+      "ticketId": "case-navigate",
+      "pid": 1377,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814161559,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ready_for_single_write",
+      "network": {
+        "failure": "unexpected_navigation"
+      },
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "state": "no_dispatch_evidence"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-navigate",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-navigate",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": null,
+      "final": "ambiguous",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      },
+      "finalServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      }
+    },
+    {
+      "ticketId": "case-navigate",
+      "pid": 1458,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814162304,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ambiguous",
+      "network": null,
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "state": "no_dispatch_evidence"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-navigate",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-navigate",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": "manual_verification_required",
+      "final": "ambiguous",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      },
+      "finalServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      }
+    },
+    {
+      "ticketId": "case-late-expiry",
+      "pid": 1541,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814133562,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ready_for_single_write",
+      "network": {
+        "failure": "grant_expired"
+      },
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "state": "no_dispatch_evidence"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-late-expiry",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-late-expiry",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": null,
+      "final": "ambiguous",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      },
+      "finalServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      }
+    },
+    {
+      "ticketId": "case-late-expiry",
+      "pid": 1623,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814164284,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ambiguous",
+      "network": null,
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "state": "no_dispatch_evidence"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-late-expiry",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-late-expiry",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": "manual_verification_required",
+      "final": "ambiguous",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      },
+      "finalServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      }
+    },
+    {
+      "ticketId": "case-late-stale",
+      "pid": 1704,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814164949,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ready_for_single_write",
+      "network": {
+        "failure": "page_changed_after_intent"
+      },
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "state": "no_dispatch_evidence"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-late-stale",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-late-stale",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": null,
+      "final": "ambiguous",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      },
+      "finalServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      }
+    },
+    {
+      "ticketId": "case-late-stale",
+      "pid": 1788,
+      "browser": "158.0.8127.0",
+      "initial": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "",
+        "summary": ""
+      },
+      "permission": {
+        "allowed": true,
+        "expiresAt": 1796814165683,
+        "origins": [
+          "http://127.0.0.1:44387"
+        ],
+        "actions": [
+          "submit"
+        ]
+      },
+      "decision": "ambiguous",
+      "network": null,
+      "relay": null,
+      "blockedRepeatedBrowserPosts": 0,
+      "readback": {
+        "state": "no_dispatch_evidence"
+      },
+      "journal": [
+        {
+          "kind": "effect_intent"
+        }
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-late-stale",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "current": {
+        "url": "http://127.0.0.1:44387/form?mode=ok",
+        "revision": 1,
+        "action": "/submit",
+        "ticketId": "case-late-stale",
+        "summary": "Synthetic support ticket: reset notifications"
+      },
+      "reason": "manual_verification_required",
+      "final": "ambiguous",
+      "exitCode": 0,
+      "initialServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      },
+      "finalServer": {
+        "requests": 0,
+        "stored": 0,
+        "rejected": 0,
+        "duplicatePosts": 0,
+        "events": []
+      }
+    }
+  ],
+  "totals": {
+    "scenarios": 14,
+    "executorProcesses": 22,
+    "receivedPosts": 5,
+    "savedTickets": 3,
+    "explicitRejections": 1,
+    "duplicatePosts": 0,
+    "result": "PASS"
+  }
+}

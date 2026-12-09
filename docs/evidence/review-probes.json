@@ -1,0 +1,58 @@
+{
+  "artifact": "4852eedd7ffdbd7bd526c019cce125a1a2159ee8",
+  "node": "v24.22.3",
+  "chromium": "158.0.8127.0",
+  "results": [
+    {
+      "name": "simultaneous different payloads cannot share one operation ID",
+      "result": "PASS",
+      "httpStatuses": [
+        200,
+        409
+      ],
+      "counts": {
+        "targetPosts": 1,
+        "savedTickets": 1,
+        "rejectedTickets": 0,
+        "duplicateRequests": 0
+      }
+    },
+    {
+      "name": "matching readback during pending dispatch stays committed after late timeout",
+      "result": "PASS",
+      "counts": {
+        "targetPosts": 1,
+        "savedTickets": 1,
+        "rejectedTickets": 0,
+        "duplicateRequests": 0
+      },
+      "eventOrder": [
+        "intent_recorded",
+        "dispatch_started",
+        "target_post_received",
+        "ticket_saved",
+        "response_withheld",
+        "readback_started",
+        "readback_served",
+        "readback_verified",
+        "response_timeout"
+      ]
+    },
+    {
+      "name": "lost browser-to-bridge reply retains ID, reload recovers, repeated write suppressed",
+      "result": "PASS",
+      "operationId": "64abeed6-db7b-4c02-aa8b-b19cc8566489",
+      "counts": {
+        "targetPosts": 1,
+        "savedTickets": 1
+      },
+      "browserErrors": [],
+      "externalRequests": []
+    },
+    {
+      "name": "browser storage unavailable prevents dispatch and explains dependency failure",
+      "result": "PASS",
+      "postCount": 0
+    }
+  ]
+}

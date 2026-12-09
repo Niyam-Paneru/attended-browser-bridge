@@ -1,34 +1,28 @@
 version: 2.1
 
-orbs:
-  node: circleci/node@5
+# Local verification is the default. A push cannot start credit-consuming jobs.
+# An operator must explicitly set this parameter to true to opt in.
+parameters:
+  run_remote_checks:
+    type: boolean
+    default: false
 
 jobs:
   verify:
-    executor: node/default
+    docker:
+      - image: node:24-bookworm
+    resource_class: small
     steps:
       - checkout
       - run:
-          name: Syntax-check source
-          command: |
-            for file in src/*.js; do
-              node --check "$file"
-            done
-      - run:
-          name: Run behavior tests
+          name: Verify core and real local HTTP failures
           command: npm test
       - run:
-          name: Verify public proof structure
-          command: |
-            test -s docs/workflow.svg
-            test -s docs/overview.md
-            test -s docs/decisions.md
-            test -s docs/invariants.md
-            test -s docs/failure-modes.md
-            test -s SECURITY.md
-            test -s PROVENANCE.md
+          name: Reproduce the timeout and duplicate proof
+          command: npm run demo
 
 workflows:
   public-proof:
+    when: << pipeline.parameters.run_remote_checks >>
     jobs:
       - verify
