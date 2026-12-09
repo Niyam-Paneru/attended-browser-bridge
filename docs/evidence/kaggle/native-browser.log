@@ -1,0 +1,19 @@
+
+> attended-browser-bridge@0.1.0 demo:browser
+> node examples/verify-browser.mjs /kaggle/working/attended-bridge-evidence/native-browser.json
+
+PASS confirmed + duplicate restart: 201, matching readback, new process blocks duplicate
+PASS explicit rejection: 422 and matching explicit rejection, no retry
+PASS acknowledged but not confirmed: 201 plus failed readback is unresolved; restart verifies, never submits
+PASS lost response + interrupted process: Chromium reports failure; durable server record exists; executor exits 71 before readback
+PASS restart during readback outage: new PID, 503, no POST, still unresolved
+PASS wrong-record readback: 200 with wrong business payload does not establish success
+PASS reconcile without retry: matching readback confirms existing effect; another restart still blocks replay
+PASS transport failure + absent record: negative lookup stays unresolved; restart does not replay
+PASS stale: snapshot_revision_stale; no intent or POST
+PASS expired: grant_expired; no intent or POST
+PASS wrong-origin: origin_not_allowed; no intent or POST
+PASS navigate: unexpected_navigation after intent; held for review even after restart
+PASS late-expiry: grant_expired after intent; held for review even after restart
+PASS late-stale: page_changed_after_intent after intent; held for review even after restart
+{"scenarios":14,"executorProcesses":22,"receivedPosts":5,"savedTickets":3,"explicitRejections":1,"duplicatePosts":0,"result":"PASS"}

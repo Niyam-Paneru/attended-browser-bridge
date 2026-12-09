@@ -1,0 +1,53 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+START git-init: ["git", "init", "--quiet"]
+END git-init: exit=0 timeout=False
+START git-fetch: ["git", "fetch", "--depth=1", "https://github.com/Niyam-Paneru/attended-browser-bridge.git", "25352ba2f552e77bda3a6047bcc7a4121860c6b4"]
+END git-fetch: exit=0 timeout=False
+START git-checkout: ["git", "checkout", "--detach", "FETCH_HEAD"]
+END git-checkout: exit=0 timeout=False
+START git-identity: ["git", "rev-parse", "HEAD"]
+END git-identity: exit=0 timeout=False
+DOWNLOAD Node 24.22.3
+START node-24.22.3: ["/tmp/attended-bridge-verify-zoj5ls0x/node-v24.22.3-linux-x64/bin/node", "--version"]
+END node-24.22.3: exit=0 timeout=False
+DOWNLOAD Node 20.20.2
+START node-20.20.2: ["/tmp/attended-bridge-verify-zoj5ls0x/node-v20.20.2-linux-x64/bin/node", "--version"]
+END node-20.20.2: exit=0 timeout=False
+START source-identity: ["node", "--input-type=module", "-e", "import {sourceIdentity} from './demo/source-identity.mjs'; console.log(JSON.stringify(sourceIdentity()))"]
+END source-identity: exit=0 timeout=False
+START tests-node-24.22.3: ["npm", "test", "--", "--test-reporter=tap"]
+END tests-node-24.22.3: exit=0 timeout=False
+START http-node-24.22.3: ["npm", "run", "demo", "--", "/kaggle/working/attended-bridge-evidence/http-node-24.22.3.json"]
+END http-node-24.22.3: exit=0 timeout=False
+START tests-node-20.20.2: ["npm", "test", "--", "--test-reporter=tap"]
+END tests-node-20.20.2: exit=0 timeout=False
+START http-node-20.20.2: ["npm", "run", "demo", "--", "/kaggle/working/attended-bridge-evidence/http-node-20.20.2.json"]
+END http-node-20.20.2: exit=0 timeout=False
+START install-playwright: ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"]
+END install-playwright: exit=0 timeout=False
+START install-chromium: ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund"]
+END install-chromium: exit=0 timeout=False
+START extract-chromium: ["node", "--input-type=module", "-e", "import c from '@sparticuz/chromium'; console.log(await c.executablePath())"]
+END extract-chromium: exit=0 timeout=False
+START browser-ui: ["npm", "run", "test:ui", "--", "/kaggle/working/attended-bridge-evidence/ui.json"]
+END browser-ui: exit=0 timeout=False
+START native-browser: ["npm", "run", "demo:browser", "--", "/kaggle/working/attended-bridge-evidence/native-browser.json"]
+END native-browser: exit=0 timeout=False
+START source-identity-after: ["node", "--input-type=module", "-e", "import {sourceIdentity} from './demo/source-identity.mjs'; console.log(JSON.stringify(sourceIdentity()))"]
+END source-identity-after: exit=0 timeout=False
+{"result": "PASS", "reportSha256": "e4f3cd39f3e78400f1194a600640c2a2c03030e8825f27ef21a3ec16b3063ea7", "checks": {"node-24.22.3": {"tests": 64, "pass": 64, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0}, "node-20.20.2": {"tests": 64, "pass": 64, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0}, "browserUi": 9, "nativeBrowser": {"scenarios": 14, "executorProcesses": 22, "receivedPosts": 5, "savedTickets": 3, "explicitRejections": 1, "duplicatePosts": 0, "result": "PASS"}}, "error": null}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 6927 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 282278 bytes to __results__.html

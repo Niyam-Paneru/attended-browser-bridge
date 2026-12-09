@@ -4,22 +4,25 @@
 
 The brief: make this repository a complete public portfolio demo with a local form/server, a response timeout after a successful write, result verification, duplicate prevention, a clear timeline, meaningful failure tests, easy setup, a short demo, zero cost, and verifiable claims.
 
-The recorded checks below use **Node 24.22.3, Linux x64, Playwright 1.62.1, and Chromium 158.0.8127.0**. The evidence is a dated snapshot; it is not a claim that remote CI or another operating system passed.
+The latest verification ran on a **Kaggle CPU notebook on 9 December 2026**. It passed **64 tests on Node 20.20.2 and 64 on Node 24.22.3**, the real HTTP proof on both versions, **9 browser UI checks**, and **14 native-browser scenarios / 22 worker processes**. Browser checks used Node 24, Playwright 1.62.1, and Chromium 158.0.8127.0 on Linux x64. The runner recorded 69.036 seconds of elapsed wall time. [Downloaded report](evidence/kaggle/report.json) · [Provider termination/download receipt](evidence/kaggle/provider-receipt.json) · [Reproduction instructions](kaggle.md).
+
+This is a recorded run, not a live CI badge. The original local 63-test release receipts and recording remain intact as historical evidence with their original source hashes. The Kaggle receipts below cover the subsequent source-attribution regression test and native evidence-export fix.
 
 | Requirement | Executable check | Recorded evidence |
 | --- | --- | --- |
-| Local form and HTTP server | `npm start`; browser opens and submits the rendered form | [UI run](evidence/ui.json) |
-| Successful save followed by actual timeout | Real service save/flush, delayed response, client deadline and abort; assert saved event precedes timeout | [HTTP run](evidence/demo.json), `test/demo-server.test.js` |
-| Verify the exact result | Separate GET must match operation ID and normalized summary; 201 alone is unresolved | [HTTP tests](evidence/tests.txt), [UI run](evidence/ui.json) |
-| Prevent blind replay | Same ID blocks a second target dispatch before and after verification | [HTTP run](evidence/demo.json) |
-| Service duplicate defense | Eight additional identical direct POSTs retain the original receipt and one ticket; changed summary conflicts | `test/demo-server.test.js`, [test output](evidence/tests.txt) |
-| Recover after a real process crash | Kill Node with SIGKILL after the observed save but before the caller gets its response, restart against the same data directory, reconcile | `test/demo-process.test.js`; PID/origin/count receipt in [test output](evidence/tests.txt) |
-| Useful event timeline | Ordered sequence IDs, timestamps, event sources, target counts and raw evidence download | [UI run](evidence/ui.json), [recording evidence](media/recording.json) |
-| Failure behavior | Readback outage/mismatch/absence, rejection, pre-save disconnect, payload conflict, concurrent attempts/readbacks, corrupt operation/resolution, injected ledger write failures, mismatch-injection collisions, wrong origin/Host, bad bodies | [63 behavior tests](evidence/tests.txt) |
-| Actual native browser adapter | Real form interaction and one-shot intercepted relay; grant, freshness, navigation and restart scenarios | [14 scenarios / 22 workers](evidence/native-browser.json) |
-| Easy setup | Clean source checkout runs `npm start`, `npm test`, and `npm run demo` without dependency installation | See clean-package check below |
+| Local form and HTTP server | `npm start`; browser opens and submits the rendered form | [Kaggle UI run](evidence/kaggle/ui.json) |
+| Successful save followed by actual timeout | Real service save/flush, delayed response, client deadline and abort; assert saved event precedes timeout | [Node 24 HTTP run](evidence/kaggle/http-node-24.22.3.json), [Node 20 HTTP run](evidence/kaggle/http-node-20.20.2.json) |
+| Verify the exact result | Separate GET must match operation ID and normalized summary; 201 alone is unresolved | [HTTP tests](evidence/kaggle/tests-node-24.22.3.log), [UI run](evidence/kaggle/ui.json) |
+| Prevent blind replay | Same ID blocks a second target dispatch before and after verification | [HTTP run](evidence/kaggle/http-node-24.22.3.json) |
+| Service duplicate defense | Eight additional identical direct POSTs retain the original receipt and one ticket; changed summary conflicts | `test/demo-server.test.js`, [test output](evidence/kaggle/tests-node-24.22.3.log) |
+| Recover after a real process crash | Kill Node with SIGKILL after the observed save but before the caller gets its response, restart against the same data directory, reconcile | `test/demo-process.test.js`; PID/origin/count receipts in both [Node 24](evidence/kaggle/tests-node-24.22.3.log) and [Node 20](evidence/kaggle/tests-node-20.20.2.log) output |
+| Useful event timeline | Ordered sequence IDs, timestamps, event sources, target counts and raw evidence download | [UI run](evidence/kaggle/ui.json), [original recording evidence](media/recording.json) |
+| Failure behavior | Readback outage/mismatch/absence, rejection, pre-save disconnect, payload conflict, concurrent attempts/readbacks, corrupt operation/resolution, injected ledger write failures, mismatch-injection collisions, wrong origin/Host, bad bodies | [64 tests on Node 24](evidence/kaggle/tests-node-24.22.3.log), [64 on Node 20](evidence/kaggle/tests-node-20.20.2.log); totals include the source-attribution regression |
+| Actual native browser adapter | Real form interaction and one-shot intercepted relay; grant, freshness, navigation and restart scenarios | [14 scenarios / 22 workers](evidence/kaggle/native-browser.json) |
+| Evidence attribution | An archive inside another Git repository must not claim that repository's HEAD; a real checkout reports its own HEAD | `test/source-identity.test.js`, [test output](evidence/kaggle/tests-node-24.22.3.log) |
+| Easy setup | Clean source checkout runs `npm start`, `npm test`, and `npm run demo` without dependency installation | [Original clean-package start check](evidence/review-start.json); Kaggle runs core/HTTP commands before installing optional browser dependencies |
 | Short demonstration | Real browser frames encoded into GIF/WebM, with observed receipt and media hashes | [Recording](media/demo.webm), [recording evidence](media/recording.json) |
-| Zero incremental service cost | Node built-ins for the app/tests; no remote runtime APIs; CircleCI pipeline parameter defaults false | `package.json`, `.circleci/config.yml`; browser run records zero external resource requests |
+| Zero incremental service cost | Node built-ins for the app/tests; optional free Kaggle CPU execution; no paid runtime APIs or hosted deployment | `package.json`, opt-in `.circleci/config.yml`, [CPU request / zero GPU reservation](evidence/kaggle/provider-receipt.json); UI run records zero external resource requests |
 
 The UI run contains **9 browser checks**. The native-form run expects **5 received POSTs, 3 saved tickets, 1 rejection, and 0 duplicate target POSTs** across its separate scenarios. These are different fixtures, not counts to combine with the one-ticket interactive demonstration.
 
@@ -44,7 +47,7 @@ Run `npm run demo:browser -- native-browser-evidence.json` for the native-form s
 
 ## Source identity and exact package
 
-`demo/source-identity.mjs` records SHA-256 hashes of every file in `src/`, `demo/`, `examples/`, and `test/`, plus the package manifest and lockfile. Generated media/evidence and Markdown are excluded to avoid hashing a file into itself. The evidence also records the Git commit, when available. A later commit containing only documentation or generated evidence can have the same executable source hashes.
+`demo/source-identity.mjs` records SHA-256 hashes of every file in `src/`, `demo/`, `examples/`, and `test/`, plus the package manifest and lockfile. Generated media/evidence, Markdown, and the separate verification harness are outside that manifest. The harness has its own SHA-256. The evidence records the Git commit only when the Git top-level directory is this project root. Archives retain `commit: null`, including archives nested inside unrelated repositories. A later commit containing only documentation or generated evidence can have the same executable source hashes.
 
 To check the executable source identity of this checkout:
 
@@ -52,9 +55,17 @@ To check the executable source identity of this checkout:
 node --input-type=module -e "import { sourceIdentity } from './demo/source-identity.mjs'; console.log(sourceIdentity().sha256)"
 ```
 
-Compare that value to `source.sha256` in the HTTP, UI, and recording JSON. Each also contains the full per-file mapping. The native harness records its runtime and scenario outputs; the clean-package check ties its run to the same frozen source.
+Compare that value to `source.sha256` in the **latest Kaggle report, HTTP proof, or UI proof**. The tested executable identity is `342822ff1cefcbe51823350f7df1b0b8ef9b5201a3fa5125926674d6d587f593`, covering 29 files. The exact tested public Git commit is [`25352ba2f552e77bda3a6047bcc7a4121860c6b4`](https://github.com/Niyam-Paneru/attended-browser-bridge/commit/25352ba2f552e77bda3a6047bcc7a4121860c6b4). The downloaded report ties the native-browser output to that same before/after source identity and hashes every produced artifact.
 
-The final clean-package and fresh-context review results are recorded in [release checks](evidence/release-checks.md). They supplement execution; they do not replace the assertions or business readback.
+The retained original recording and local release JSON identify an earlier executable manifest, `6ad1bb96a76501710f8c3ac061255d935b869e4017f393c8bd00364691c6a8ab`. They are not relabeled as new runs. Their media hashes still verify their original bytes; use the newer Kaggle receipts to assess current source. The local UI assets and ticket behavior did not change in the follow-up fixes.
+
+The original clean-package and fresh-context review results are recorded in [release checks](evidence/release-checks.md). The follow-up [runner review](evidence/kaggle/runner-preflight.json) exercises detached-child timeout cleanup and cleanup-error reporting. The [final artifact audit](evidence/kaggle/final-audit.json) independently recalculates all 22 artifact hashes, matches all 29 executable files to Git, recounts the test/browser evidence, and checks the exported provider receipt's internal consistency. These reviews supplement execution; they do not replace assertions or business readback. A fresh-context review uses the same model family and is not an independent human or security certification.
+
+## Provider evidence and resource limits
+
+The private Kaggle notebook's exact version 2 is `COMPLETE`; the connector confirms compute stopped and this operation's compute claim was released. Its [exported receipt](evidence/kaggle/provider-receipt.json) records CPU, GPU/TPU disabled, a 900-second bound, zero GPU reservation, the exact launcher source, and independently downloaded artifact hashes. It is a selected connector readback, not a provider-signed public attestation. Public readers can inspect every script and run the same proof in their own notebook.
+
+Actual per-run provider usage was unreported (`null`), so it is not claimed as measured zero. The 69.036-second figure is the runner's own wall time. No paid service, GPU workload, hosted deployment, or CircleCI job was started for this verification.
 
 ## Limits
 

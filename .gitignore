@@ -9,3 +9,4 @@ browser-evidence.json
 playwright-report/
 test-results/
 __pycache__/
+!docs/evidence/kaggle/*.log

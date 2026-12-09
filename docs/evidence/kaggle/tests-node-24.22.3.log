@@ -1,0 +1,404 @@
+
+> attended-browser-bridge@0.1.0 test
+> node --test --test-reporter=tap
+
+TAP version 13
+# Subtest: canonical fingerprints ignore object key order
+ok 1 - canonical fingerprints ignore object key order
+  ---
+  duration_ms: 3.358625
+  type: 'test'
+  ...
+# Subtest: missing grant denies
+ok 2 - missing grant denies
+  ---
+  duration_ms: 0.965902
+  type: 'test'
+  ...
+# Subtest: wrong origin denies
+ok 3 - wrong origin denies
+  ---
+  duration_ms: 0.725586
+  type: 'test'
+  ...
+# Subtest: wrong action denies
+ok 4 - wrong action denies
+  ---
+  duration_ms: 0.629614
+  type: 'test'
+  ...
+# Subtest: expired grant denies
+ok 5 - expired grant denies
+  ---
+  duration_ms: 0.359336
+  type: 'test'
+  ...
+# Subtest: stale snapshot blocks before intent is recorded
+ok 6 - stale snapshot blocks before intent is recorded
+  ---
+  duration_ms: 2.435031
+  type: 'test'
+  ...
+# Subtest: invalid clock blocks before intent is recorded
+ok 7 - invalid clock blocks before intent is recorded
+  ---
+  duration_ms: 0.839927
+  type: 'test'
+  ...
+# Subtest: unbounded snapshot age blocks before intent is recorded
+ok 8 - unbounded snapshot age blocks before intent is recorded
+  ---
+  duration_ms: 0.535843
+  type: 'test'
+  ...
+# Subtest: fresh effect becomes one ready write
+ok 9 - fresh effect becomes one ready write
+  ---
+  duration_ms: 1.277468
+  type: 'test'
+  ...
+# Subtest: unresolved intent blocks replay
+ok 10 - unresolved intent blocks replay
+  ---
+  duration_ms: 1.63626
+  type: 'test'
+  ...
+# Subtest: committed effect is idempotent
+ok 11 - committed effect is idempotent
+  ---
+  duration_ms: 1.164517
+  type: 'test'
+  ...
+# Subtest: an actual process killed after saving recovers by readback and never sends a second target POST
+ok 12 - an actual process killed after saving recovers by readback and never sends a second target POST
+  ---
+  duration_ms: 1546.173018
+  type: 'test'
+  ...
+# {"platform":"linux","interruptedPid":103,"restartedPid":124,"interruptionSignal":"SIGKILL","callerOutcome":"transport_error","initialOrigin":"http://127.0.0.1:42617","restartedOrigin":"http://127.0.0.1:40031","targetPosts":1,"savedTickets":1}
+# Subtest: a successful HTTP write is unresolved until matching business readback
+ok 13 - a successful HTTP write is unresolved until matching business readback
+  ---
+  duration_ms: 639.607805
+  type: 'test'
+  ...
+# Subtest: a real response timeout happens after one save; verification never resubmits
+ok 14 - a real response timeout happens after one save; verification never resubmits
+  ---
+  duration_ms: 919.936639
+  type: 'test'
+  ...
+# Subtest: unavailable, mismatched, and absent readbacks cannot turn a saved write into confirmed success
+ok 15 - unavailable, mismatched, and absent readbacks cannot turn a saved write into confirmed success
+  ---
+  duration_ms: 513.835683
+  type: 'test'
+  ...
+# Subtest: an explicit persisted rejection is distinct from a transport failure and cannot be replayed
+ok 16 - an explicit persisted rejection is distinct from a transport failure and cannot be replayed
+  ---
+  duration_ms: 235.919725
+  type: 'test'
+  ...
+# Subtest: injected mismatches differ from every valid summary, including the former fixed fault text
+ok 17 - injected mismatches differ from every valid summary, including the former fixed fault text
+  ---
+  duration_ms: 634.52961
+  type: 'test'
+  ...
+# Subtest: journal write failures after dispatch or readback report storage errors without replay
+ok 18 - journal write failures after dispatch or readback report storage errors without replay
+  ---
+  duration_ms: 462.707866
+  type: 'test'
+  ...
+# Subtest: disconnect before save and an empty readback remain unresolved without a retry
+ok 19 - disconnect before save and an empty readback remain unresolved without a retry
+  ---
+  duration_ms: 228.698061
+  type: 'test'
+  ...
+# Subtest: reusing an operation ID with changed content conflicts without modifying the saved record
+ok 20 - reusing an operation ID with changed content conflicts without modifying the saved record
+  ---
+  duration_ms: 219.527225
+  type: 'test'
+  ...
+# Subtest: competing identical commands dispatch once and concurrent readbacks resolve idempotently
+ok 21 - competing identical commands dispatch once and concurrent readbacks resolve idempotently
+  ---
+  duration_ms: 571.415526
+  type: 'test'
+  ...
+# Subtest: the ticket service returns the original receipt for concurrent duplicate POSTs without another saved ticket
+ok 22 - the ticket service returns the original receipt for concurrent duplicate POSTs without another saved ticket
+  ---
+  duration_ms: 341.971133
+  type: 'test'
+  ...
+# Subtest: a direct service POST cannot overwrite an existing operation with a different summary
+ok 23 - a direct service POST cannot overwrite an existing operation with a different summary
+  ---
+  duration_ms: 149.186745
+  type: 'test'
+  ...
+# Subtest: server restart preserves confirmed and unresolved operations without redispatch
+ok 24 - server restart preserves confirmed and unresolved operations without redispatch
+  ---
+  duration_ms: 446.375582
+  type: 'test'
+  ...
+# Subtest: downloaded evidence contains the actual operation, ordered events, journal, and target counts
+ok 25 - downloaded evidence contains the actual operation, ordered events, journal, and target counts
+  ---
+  duration_ms: 215.631468
+  type: 'test'
+  ...
+# Subtest: unknown operations and verification never create a write
+ok 26 - unknown operations and verification never create a write
+  ---
+  duration_ms: 179.132937
+  type: 'test'
+  ...
+# Subtest: invalid IDs, summaries, modes, and verification faults fail before dispatch
+ok 27 - invalid IDs, summaries, modes, and verification faults fail before dispatch
+  ---
+  duration_ms: 166.659554
+  type: 'test'
+  ...
+# Subtest: non-JSON, malformed JSON, and oversized bodies are rejected without reserving an operation
+ok 28 - non-JSON, malformed JSON, and oversized bodies are rejected without reserving an operation
+  ---
+  duration_ms: 23.977231
+  type: 'test'
+  ...
+# Subtest: foreign origins and an unexpected Host cannot issue local writes
+ok 29 - foreign origins and an unexpected Host cannot issue local writes
+  ---
+  duration_ms: 160.951211
+  type: 'test'
+  ...
+# Subtest: a corrupt operation request fails closed without deleting evidence or replaying
+ok 30 - a corrupt operation request fails closed without deleting evidence or replaying
+  ---
+  duration_ms: 179.201978
+  type: 'test'
+  ...
+# Subtest: a corrupt terminal resolution cannot authorize another write or report verified success
+ok 31 - a corrupt terminal resolution cannot authorize another write or report verified success
+  ---
+  duration_ms: 211.76841
+  type: 'test'
+  ...
+# Subtest: intent survives reopening and exclusive second reservation fails
+ok 32 - intent survives reopening and exclusive second reservation fails
+  ---
+  duration_ms: 142.3391
+  type: 'test'
+  ...
+# Subtest: confirmation requires dispatch; ack is not confirmation
+ok 33 - confirmation requires dispatch; ack is not confirmation
+  ---
+  duration_ms: 183.327687
+  type: 'test'
+  ...
+# Subtest: dispatch is single-use even with another ledger instance
+ok 34 - dispatch is single-use even with another ledger instance
+  ---
+  duration_ms: 116.78515
+  type: 'test'
+  ...
+# Subtest: rejection is terminal and distinct from unknown
+ok 35 - rejection is terminal and distinct from unknown
+  ---
+  duration_ms: 84.064163
+  type: 'test'
+  ...
+# Subtest: truncated terminal record cannot be mistaken for success or a new write
+ok 36 - truncated terminal record cannot be mistaken for success or a new write
+  ---
+  duration_ms: 61.996926
+  type: 'test'
+  ...
+# Subtest: interrupted directory reservation remains ambiguous even without intent bytes
+ok 37 - interrupted directory reservation remains ambiguous even without intent bytes
+  ---
+  duration_ms: 53.921627
+  type: 'test'
+  ...
+# Subtest: corrupt acknowledgement cannot silently resolve or permit a new intent
+ok 38 - corrupt acknowledgement cannot silently resolve or permit a new intent
+  ---
+  duration_ms: 541.539699
+  type: 'test'
+  ...
+# Subtest: public bridge gracefully denies a competing reservation
+ok 39 - public bridge gracefully denies a competing reservation
+  ---
+  duration_ms: 74.183054
+  type: 'test'
+  ...
+# Subtest: intent creates ambiguous state until committed
+ok 40 - intent creates ambiguous state until committed
+  ---
+  duration_ms: 1.689658
+  type: 'test'
+  ...
+# Subtest: commit requires an existing intent
+ok 41 - commit requires an existing intent
+  ---
+  duration_ms: 1.681451
+  type: 'test'
+  ...
+# Subtest: committed effect stays committed
+ok 42 - committed effect stays committed
+  ---
+  duration_ms: 0.489948
+  type: 'test'
+  ...
+# Subtest: origin outside grant is denied
+ok 43 - origin outside grant is denied
+  ---
+  duration_ms: 3.069056
+  type: 'test'
+  ...
+# Subtest: action outside grant is denied
+ok 44 - action outside grant is denied
+  ---
+  duration_ms: 0.419022
+  type: 'test'
+  ...
+# Subtest: expired grant is denied
+ok 45 - expired grant is denied
+  ---
+  duration_ms: 0.870983
+  type: 'test'
+  ...
+# Subtest: invalid clock NaN cannot authorize a write
+ok 46 - invalid clock NaN cannot authorize a write
+  ---
+  duration_ms: 2.90039
+  type: 'test'
+  ...
+# Subtest: invalid clock Infinity cannot authorize a write
+ok 47 - invalid clock Infinity cannot authorize a write
+  ---
+  duration_ms: 0.207821
+  type: 'test'
+  ...
+# Subtest: invalid clock -Infinity cannot authorize a write
+ok 48 - invalid clock -Infinity cannot authorize a write
+  ---
+  duration_ms: 0.413269
+  type: 'test'
+  ...
+# Subtest: invalid now=NaN cannot prove freshness
+ok 49 - invalid now=NaN cannot prove freshness
+  ---
+  duration_ms: 6.526058
+  type: 'test'
+  ...
+# Subtest: invalid now=Infinity cannot prove freshness
+ok 50 - invalid now=Infinity cannot prove freshness
+  ---
+  duration_ms: 0.41755
+  type: 'test'
+  ...
+# Subtest: invalid now=-Infinity cannot prove freshness
+ok 51 - invalid now=-Infinity cannot prove freshness
+  ---
+  duration_ms: 0.34283
+  type: 'test'
+  ...
+# Subtest: invalid maxAgeMs=NaN cannot prove freshness
+ok 52 - invalid maxAgeMs=NaN cannot prove freshness
+  ---
+  duration_ms: 0.463638
+  type: 'test'
+  ...
+# Subtest: invalid maxAgeMs=Infinity cannot prove freshness
+ok 53 - invalid maxAgeMs=Infinity cannot prove freshness
+  ---
+  duration_ms: 0.242118
+  type: 'test'
+  ...
+# Subtest: invalid maxAgeMs=-Infinity cannot prove freshness
+ok 54 - invalid maxAgeMs=-Infinity cannot prove freshness
+  ---
+  duration_ms: 0.312455
+  type: 'test'
+  ...
+# Subtest: invalid maxAgeMs=-1 cannot prove freshness
+ok 55 - invalid maxAgeMs=-1 cannot prove freshness
+  ---
+  duration_ms: 0.337861
+  type: 'test'
+  ...
+# Subtest: invalid minRevision=NaN cannot prove freshness
+ok 56 - invalid minRevision=NaN cannot prove freshness
+  ---
+  duration_ms: 0.253498
+  type: 'test'
+  ...
+# Subtest: invalid minRevision=Infinity cannot prove freshness
+ok 57 - invalid minRevision=Infinity cannot prove freshness
+  ---
+  duration_ms: 0.41662
+  type: 'test'
+  ...
+# Subtest: invalid minRevision=-Infinity cannot prove freshness
+ok 58 - invalid minRevision=-Infinity cannot prove freshness
+  ---
+  duration_ms: 0.638833
+  type: 'test'
+  ...
+# Subtest: invalid minRevision=-1 cannot prove freshness
+ok 59 - invalid minRevision=-1 cannot prove freshness
+  ---
+  duration_ms: 0.32359
+  type: 'test'
+  ...
+# Subtest: invalid minRevision=0.5 cannot prove freshness
+ok 60 - invalid minRevision=0.5 cannot prove freshness
+  ---
+  duration_ms: 0.163271
+  type: 'test'
+  ...
+# Subtest: fresh snapshot is accepted
+ok 61 - fresh snapshot is accepted
+  ---
+  duration_ms: 0.389613
+  type: 'test'
+  ...
+# Subtest: old revision is rejected
+ok 62 - old revision is rejected
+  ---
+  duration_ms: 4.126669
+  type: 'test'
+  ...
+# Subtest: old observation is rejected
+ok 63 - old observation is rejected
+  ---
+  duration_ms: 0.315034
+  type: 'test'
+  ...
+# Subtest: an unchanged archive never inherits its enclosing repository's commit, while its own checkout reports HEAD
+ok 64 - an unchanged archive never inherits its enclosing repository's commit, while its own checkout reports HEAD
+  ---
+  duration_ms: 492.403476
+  type: 'test'
+  ...
+1..64
+# tests 64
+# suites 0
+# pass 64
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6803.778449
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

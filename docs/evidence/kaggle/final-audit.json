@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS",
+  "auditedAt": "2026-12-09T12:08:08.840685+00:00",
+  "scope": "Read-only audit of downloaded artifacts, their internal evidence, local Git objects, and exported provider-receipt consistency. No suites rerun and no provider calls.",
+  "identity": {
+    "testedGitCommit": "25352ba2f552e77bda3a6047bcc7a4121860c6b4",
+    "testedGitTree": "9b5ca374a5c735ef28739143f886379483bff876",
+    "sourceSha256": "342822ff1cefcbe51823350f7df1b0b8ef9b5201a3fa5125926674d6d587f593",
+    "sourceFilesVerifiedAgainstGitAndWorkingTree": 29,
+    "runnerSha256": "d1eea1aeeac749d3af873f4494a5a7a05ea115a8e853648f827d8134ebb50368",
+    "reportSha256": "e4f3cd39f3e78400f1194a600640c2a2c03030e8825f27ef21a3ec16b3063ea7",
+    "reportBytes": 12596,
+    "localRemoteTrackingBranch": "refs/remotes/origin/feat/kaggle-cpu-proof-20261209",
+    "testedCommitReachableFromRemoteTrackingBranch": true,
+    "sourceBeforeAfterIdentical": true
+  },
+  "manifest": {
+    "result": "PASS",
+    "artifactCount": 22,
+    "totalArtifactBytes": 118198,
+    "everySha256AndByteCountMatched": true,
+    "verifiedArtifacts": [
+      "browser-package-lock.json",
+      "browser-ui.log",
+      "extract-chromium.log",
+      "git-checkout.log",
+      "git-fetch.log",
+      "git-identity.log",
+      "git-init.log",
+      "http-node-20.20.2.json",
+      "http-node-20.20.2.log",
+      "http-node-24.22.3.json",
+      "http-node-24.22.3.log",
+      "install-chromium.log",
+      "install-playwright.log",
+      "native-browser.json",
+      "native-browser.log",
+      "node-20.20.2.log",
+      "node-24.22.3.log",
+      "source-identity-after.log",
+      "source-identity.log",
+      "tests-node-20.20.2.log",
+      "tests-node-24.22.3.log",
+      "ui.json"
+    ],
+    "mismatches": []
+  },
+  "nodeTests": {
+    "20.20.2": {
+      "result": "PASS",
+      "totals": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "topLevelPassingCasesCounted": 64,
+      "reportedVersion": "v20.20.2",
+      "processCrashReceipt": {
+        "platform": "linux",
+        "interruptedPid": 276,
+        "restartedPid": 298,
+        "interruptionSignal": "SIGKILL",
+        "callerOutcome": "transport_error",
+        "initialOrigin": "http://127.0.0.1:34511",
+        "restartedOrigin": "http://127.0.0.1:40975",
+        "targetPosts": 1,
+        "savedTickets": 1
+      }
+    },
+    "24.22.3": {
+      "result": "PASS",
+      "totals": {
+        "tests": 64,
+        "pass": 64,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "topLevelPassingCasesCounted": 64,
+      "reportedVersion": "v24.22.3",
+      "processCrashReceipt": {
+        "platform": "linux",
+        "interruptedPid": 103,
+        "restartedPid": 124,
+        "interruptionSignal": "SIGKILL",
+        "callerOutcome": "transport_error",
+        "initialOrigin": "http://127.0.0.1:42617",
+        "restartedOrigin": "http://127.0.0.1:40031",
+        "targetPosts": 1,
+        "savedTickets": 1
+      }
+    }
+  },
+  "httpProofs": {
+    "20.20.2": {
+      "result": "PASS",
+      "sourceMatches": true,
+      "state": "committed",
+      "counts": {
+        "targetPosts": 1,
+        "savedTickets": 1,
+        "rejectedTickets": 0,
+        "duplicateRequests": 0
+      },
+      "savedSequence": 4,
+      "timeoutSequence": 6,
+      "verifiedSequence": 13,
+      "blockedRepeatEvents": 3,
+      "readbackServedEvents": 1,
+      "sameOperationSummaryReceiptVerified": true,
+      "journalKinds": [
+        "effect_intent",
+        "dispatch_boundary",
+        "effect_commit"
+      ]
+    },
+    "24.22.3": {
+      "result": "PASS",
+      "sourceMatches": true,
+      "state": "committed",
+      "counts": {
+        "targetPosts": 1,
+        "savedTickets": 1,
+        "rejectedTickets": 0,
+        "duplicateRequests": 0
+      },
+      "savedSequence": 4,
+      "timeoutSequence": 6,
+      "verifiedSequence": 13,
+      "blockedRepeatEvents": 3,
+      "readbackServedEvents": 1,
+      "sameOperationSummaryReceiptVerified": true,
+      "journalKinds": [
+        "effect_intent",
+        "dispatch_boundary",
+        "effect_commit"
+      ]
+    }
+  },
+  "browserUi": {
+    "result": "PASS",
+    "checksRecounted": 9,
+    "allChecksPass": true,
+    "chromium": "158.0.8127.0",
+    "guidedEventsCounted": 10,
+    "guidedCounts": {
+      "targetPosts": 1,
+      "savedTickets": 1,
+      "rejectedTickets": 0,
+      "duplicateRequests": 0
+    },
+    "savedTimeoutBlockedVerifiedOrder": true,
+    "browserErrors": [],
+    "externalRequests": []
+  },
+  "nativeBrowser": {
+    "result": "PASS",
+    "recount": {
+      "scenarios": 14,
+      "executorProcesses": 22,
+      "uniqueExecutorPids": 22,
+      "uniqueTickets": 11,
+      "receivedPosts": 5,
+      "savedTickets": 3,
+      "explicitRejections": 1,
+      "duplicatePosts": 0
+    },
+    "countMethod": "Use the last cumulative finalServer snapshot per unique ticket; count its events once. Do not sum repeated scenario snapshots.",
+    "intentionalNonzeroWorkerExit": {
+      "index": 6,
+      "ticketId": "case-lost",
+      "exitCode": 71
+    },
+    "otherWorkerExitsZero": true
+  },
+  "runnerSteps": {
+    "count": 17,
+    "allExitZero": true,
+    "anyTimeout": false,
+    "reportedElapsedSeconds": 69.036
+  },
+  "providerExportConsistency": {
+    "result": "PASS",
+    "receiptSha256": "a1ff255dfe90bbc7e73cfaa8cfdbe9f5471b0469e387aad03cd729074601115b",
+    "providerLogSha256": "06a1c328bda44a065cdcdfe7b9adc5c26822c2295ee954c58d6418264ea3d698",
+    "reportAndAll22DownloadsMatch": true,
+    "providerLogSummaryMatches": true,
+    "launcherGitBlobAndSha256Match": true,
+    "notebookVersion": 2,
+    "exportedTerminalStatus": "COMPLETE",
+    "terminalExactVersionAndLauncherHashMatch": true,
+    "exportedCpuRequested": "cpu",
+    "exportedGpuEnabled": false,
+    "exportedTpuEnabled": false,
+    "runtimeBoundSeconds": 900,
+    "gpuReservationSeconds": 0,
+    "exportedComputeStoppedConfirmed": true,
+    "exportedOwnComputeClaimReleased": true,
+    "actualProviderSeconds": null,
+    "chargedProviderSeconds": null,
+    "accountingState": "PROVIDER_USAGE_UNATTRIBUTABLE",
+    "liveProviderReadbackIndependentlyRepeatedByThisReviewer": false
+  },
+  "reviewIndependence": {
+    "artifactIntegrityReviewer": "Previously reviewed source/runner, independently recalculated hashes and matched Git objects.",
+    "semanticReviewer": "Separate delegated reviewer started with no inherited conversation and recounted the artifact evidence.",
+    "limitation": "Reviewers use the same model family; separate context does not imply independent model errors."
+  },
+  "limits": [
+    "This verifies the downloaded evidence and exported receipt consistency, not a provider-signed public attestation. The notebook remains private.",
+    "Exact live terminal status and released compute claim were read by the primary executor; this reviewer made no provider calls and did not receive a raw active-claims snapshot.",
+    "Actual and charged provider seconds are null, not measured zero. Runner elapsed time is not billing usage.",
+    "Node20.20.2 and24.22.3 were tested here; Node22, Node20.0, Windows and macOS were not established by this run.",
+    "Native-browser JSON has no embedded source mapping; its source binding relies on the runner manifest and equal source identities before/after execution.",
+    "The UI artifact retains detailed events for the guided operation; other UI cases retain PASS results and source assertions, not complete per-case traces or screenshots.",
+    "Native mismatch handling records its mismatch classification but does not retain the raw mismatched response body for byte-for-byte reconstruction.",
+    "Final publication and any subsequent source modifications require their own receipt/affected checks."
+  ],
+  "findings": []
+}

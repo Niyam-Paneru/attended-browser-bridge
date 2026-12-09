@@ -1,0 +1,30 @@
+{
+  "runnerSha256": "d1eea1aeeac749d3af873f4494a5a7a05ea115a8e853648f827d8134ebb50368",
+  "result": "PASS",
+  "timeoutProbe": {
+    "requestedTimeoutSeconds": 0.2,
+    "elapsedSeconds": 0.203,
+    "detachedChildPid": 7,
+    "detachedChildStateAfterCleanup": "absent",
+    "step": {
+      "name": "detached-child",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-c",
+        "import subprocess,sys,time; p=subprocess.Popen([sys.executable,'-c','import time;time.sleep(30)'],start_new_session=True);print(p.pid,flush=True);time.sleep(30)"
+      ],
+      "exitCode": -9,
+      "timedOut": true,
+      "seconds": 0.202
+    },
+    "error": "detached-child failed; see detached-child.log: 7\n",
+    "logPresent": true
+  },
+  "cleanupFailureProbe": {
+    "instrumentation": "Temporary work body replaced with no-op; TemporaryDirectory exit raises; actual main failure/finalization logic preserved",
+    "exitCode": 1,
+    "reportedResult": "FAIL",
+    "reportedError": "OSError: review-injected temporary cleanup failure",
+    "failureArtifactPresent": true
+  }
+}
