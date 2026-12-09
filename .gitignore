@@ -8,3 +8,4 @@ demo-evidence.json
 browser-evidence.json
 playwright-report/
 test-results/
+__pycache__/

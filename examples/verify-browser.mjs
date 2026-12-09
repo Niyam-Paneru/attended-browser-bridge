@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdtemp, writeFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { startTicketSite } from "./ticket-site.mjs";
 
+if (process.argv[2]) await mkdir(dirname(process.argv[2]), { recursive: true });
 const work = await mkdtemp(join(tmpdir(), "attended-browser-proof-"));
 const site = await startTicketSite(join(work, "server.jsonl"));
 const worker = fileURLToPath(new URL("./browser-worker.mjs", import.meta.url));
