@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, realpathSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -18,6 +18,14 @@ export function sourceIdentity() {
   for (const directory of ["src", "demo", "examples", "test"]) walk(join(root, directory));
   for (const name of ["package.json", "package-lock.json"]) hashes[name] = createHash("sha256").update(readFileSync(join(root, name))).digest("hex");
   let commit = null;
-  try { commit = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { /* Archives have no .git. */ }
+  try {
+    const options = { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] };
+    const topLevel = execFileSync("git", ["rev-parse", "--show-toplevel"], options).replace(/\r?\n$/, "");
+    // Git searches parent directories. An archive unpacked inside another repo
+    // must not attribute its source bytes to that unrelated repository's HEAD.
+    if (realpathSync(topLevel) === realpathSync(root)) {
+      commit = execFileSync("git", ["rev-parse", "HEAD"], options).trim();
+    }
+  } catch { /* Archives, missing Git, and unborn checkouts have no commit identity. */ }
   return { commit, files: hashes, sha256: createHash("sha256").update(JSON.stringify(hashes)).digest("hex") };
 }

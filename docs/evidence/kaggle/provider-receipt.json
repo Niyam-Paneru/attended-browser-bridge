@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "verificationDate": "2026-12-09",
+  "scope": "Selected fields from authenticated Kaggle connector readbacks for this execution only. This export is not a provider-signed public attestation; the notebook remains private.",
+  "operationId": "attended-bridge-cpu-run-20261209-01",
+  "notebookRef": "neeyampaneru/niyam-dev-88534107d6724413",
+  "notebookUrl": "https://www.kaggle.com/code/neeyampaneru/niyam-dev-88534107d6724413",
+  "version": 2,
+  "private": true,
+  "source": {
+    "testedGitCommit": "25352ba2f552e77bda3a6047bcc7a4121860c6b4",
+    "executableSha256": "342822ff1cefcbe51823350f7df1b0b8ef9b5201a3fa5125926674d6d587f593",
+    "launcherGitCommit": "76832abaacab804bfc8dc3d65efcb7520b37bcbf",
+    "launcherGitBlob": "bf746e687e80b2ed8566ce1c8d409a83a3c1a009",
+    "launcherSha256": "fc416bbf87eebdea7dcbd7a7735add064b9ef4a93770bf5e1323798a1aba175b",
+    "runnerSha256": "d1eea1aeeac749d3af873f4494a5a7a05ea115a8e853648f827d8134ebb50368",
+    "providerTransportSha256": "53bcef5a0234159c6e6b30e63b601eb950552b8559a957d8e06830381bfa891b",
+    "stagingProvenance": "owner-code",
+    "stagingVerification": "Owner-authorized bytes and hash verified; actual GitHub blob/commit association separately read back through GitHub."
+  },
+  "settings": {
+    "accelerator": "cpu",
+    "enableGpu": false,
+    "enableTpu": false,
+    "enableInternet": true,
+    "datasetRefs": [],
+    "runtimeBoundSeconds": 900,
+    "gpuReservationSeconds": 0
+  },
+  "startedAt": "2026-12-09T12:00:27.587Z",
+  "endedAt": "2026-12-09T12:02:49.417Z",
+  "status": "COMPLETE",
+  "terminalReadback": {
+    "notebook_ref": "neeyampaneru/niyam-dev-88534107d6724413",
+    "version": 2,
+    "source_sha256": "fc416bbf87eebdea7dcbd7a7735add064b9ef4a93770bf5e1323798a1aba175b",
+    "status": {
+      "status": "COMPLETE",
+      "raw_status": "COMPLETE",
+      "raw_provider_response": {
+        "status": "COMPLETE"
+      },
+      "provider_state": {
+        "status": "COMPLETE",
+        "category": "definitely_complete",
+        "effective_status": "COMPLETE",
+        "status_certainty": "EXPLICIT_PROVIDER_STATUS",
+        "terminal": true,
+        "execution_signal": true,
+        "active_signal": false,
+        "session_signal": false,
+        "raw_status": "COMPLETE",
+        "defaulted": false
+      }
+    },
+    "provider_execution_state": {
+      "status": "COMPLETE",
+      "category": "definitely_complete",
+      "effective_status": "COMPLETE",
+      "status_certainty": "EXPLICIT_PROVIDER_STATUS",
+      "terminal": true,
+      "execution_signal": true,
+      "active_signal": false,
+      "session_signal": false,
+      "raw_status": "COMPLETE",
+      "defaulted": false
+    },
+    "observed_at": "2026-12-09T12:05:32.451Z",
+    "terminal": true
+  },
+  "providerTerminalEvidence": {
+    "model_version": "1.0",
+    "authority": "exact_provider_terminal",
+    "observed_at": "2026-12-09T12:02:49.416Z",
+    "version": 2,
+    "source_sha256": "fc416bbf87eebdea7dcbd7a7735add064b9ef4a93770bf5e1323798a1aba175b",
+    "provider_status": {
+      "status": "COMPLETE",
+      "raw_status": "COMPLETE",
+      "raw_provider_response": {
+        "status": "COMPLETE"
+      },
+      "provider_state": {
+        "status": "COMPLETE",
+        "category": "definitely_complete",
+        "effective_status": "COMPLETE",
+        "status_certainty": "EXPLICIT_PROVIDER_STATUS",
+        "terminal": true,
+        "execution_signal": true,
+        "active_signal": false,
+        "session_signal": false,
+        "raw_status": "COMPLETE",
+        "defaulted": false
+      }
+    },
+    "decision": {
+      "terminal": true,
+      "stage": "COMPLETE",
+      "authority": "exact_provider_terminal"
+    }
+  },
+  "computeStoppedConfirmed": true,
+  "ownComputeClaimReleased": true,
+  "accounting": {
+    "actualProviderSeconds": null,
+    "chargedProviderSeconds": null,
+    "state": "PROVIDER_USAGE_UNATTRIBUTABLE",
+    "note": "No GPU or TPU was requested; zero GPU seconds were reserved. Actual per-run provider usage is unreported (null), not measured zero. The runner's elapsedSeconds is wall time inside the notebook, not a provider billing measurement."
+  },
+  "report": {
+    "path": "report.json",
+    "sha256": "e4f3cd39f3e78400f1194a600640c2a2c03030e8825f27ef21a3ec16b3063ea7",
+    "bytes": 12596,
+    "actualDownloadVerified": true
+  },
+  "artifactDownloads": [
+    {
+      "path": "browser-package-lock.json",
+      "sha256": "2d87d42f66e3f2f68d4680b4b5c4bc34352e8640effb4a3fa56b918b1e1b1785",
+      "bytes": 1086,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "browser-ui.log",
+      "sha256": "b6798482a779454fdbac4a727559fa52c046415ffc2fe517b0d65ae11960e9b7",
+      "bytes": 834,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "extract-chromium.log",
+      "sha256": "709d216ae6244da4a3b1c134b162d2dcadfc3553172a0ef11789d85421e1042a",
+      "bytes": 60,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "git-checkout.log",
+      "sha256": "41676e8f0960051b1dd05e8d684fea7d01e04cd3c1f16ed680948efb0607cfa4",
+      "bytes": 88,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "git-fetch.log",
+      "sha256": "4559e854826883ceb9222c0ba7fcb2758a083a6f4e51d433a11a514e93c3fb97",
+      "bytes": 137,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "git-identity.log",
+      "sha256": "7c012b5f12237d67ec6c955160f83ce14ef12401b59b7c3d102bcc0b7b054a98",
+      "bytes": 41,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "git-init.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "http-node-20.20.2.json",
+      "sha256": "b65fae011aa1b293f16eb0e2ce5eb034dee9544f601682ac3189f0baae5eb0de",
+      "bytes": 11161,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "http-node-20.20.2.log",
+      "sha256": "25af92db71827c19b5c65b5dbbecc8df59467c14341d8aae0a2e38c74637f22b",
+      "bytes": 849,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "http-node-24.22.3.json",
+      "sha256": "34659c7d83bac92ce3b38490f675d89be5a321cda688e1b4d24b73a1a5d2e338",
+      "bytes": 11161,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "http-node-24.22.3.log",
+      "sha256": "2593fef54474c97f5def1d8b648631e1075e24e1a34cd3c966613ad2f1f2cdd4",
+      "bytes": 849,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "install-chromium.log",
+      "sha256": "65c731cd02e19c79f6f5a3e84a4dd64a49acd6c47d2ee551d7cc9da191e8c96c",
+      "bytes": 24,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "install-playwright.log",
+      "sha256": "831156dc058db7d29ff3017fa4810588ee704eefbf47a3694ea578dc2c18b5f5",
+      "bytes": 27,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "native-browser.json",
+      "sha256": "2cdb77bcbc511a5589b0ed391462716caf7a8db49de6d76e142cbd6f975a4206",
+      "bytes": 51629,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "native-browser.log",
+      "sha256": "16cc15465477a2f12208aceeb4488ad3448f17846d466d2f19e11e3a644a0e40",
+      "bytes": 1467,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "node-20.20.2.log",
+      "sha256": "fa2f297fd185bb1c8acba036117f05240eaa1f42eeb8902e870982523ae06edf",
+      "bytes": 9,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "node-24.22.3.log",
+      "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14",
+      "bytes": 9,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "source-identity-after.log",
+      "sha256": "8c28c4bce08e8503756ba73529c3804e7a0e0a4c115845d3cf548c19b4e75014",
+      "bytes": 2729,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "source-identity.log",
+      "sha256": "8c28c4bce08e8503756ba73529c3804e7a0e0a4c115845d3cf548c19b4e75014",
+      "bytes": 2729,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "tests-node-20.20.2.log",
+      "sha256": "271eedca1e889b446fce79ed70852fa0f2e506ad30dfcb317dc77b0387a7fb13",
+      "bytes": 11323,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "tests-node-24.22.3.log",
+      "sha256": "07497c677e28049579ece06657b28886363d3a9bdf40df7a7c2974fe93908cd9",
+      "bytes": 12488,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    },
+    {
+      "path": "ui.json",
+      "sha256": "4791e5866386c929cd76364ebb145f5e7a2397da4c6397de61e891513a1b0c59",
+      "bytes": 9498,
+      "notebookVersion": 2,
+      "actualDownloadVerified": true
+    }
+  ],
+  "draftNote": "QuickSave v1 briefly reported RUNNING, then exact COMPLETE with only notebook-conversion logs and no test outputs. After exact terminal readback and fresh admission, SaveAndRunAll submitted v2 once. All published test evidence is v2."
+}

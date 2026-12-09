@@ -1,0 +1,401 @@
+{
+  "schemaVersion": 1,
+  "result": "PASS",
+  "startedAt": "2026-12-09T12:00:54.090726+00:00",
+  "repository": "https://github.com/Niyam-Paneru/attended-browser-bridge.git",
+  "expectedCommit": "25352ba2f552e77bda3a6047bcc7a4121860c6b4",
+  "expectedSourceSha256": "342822ff1cefcbe51823350f7df1b0b8ef9b5201a3fa5125926674d6d587f593",
+  "runnerSha256": "d1eea1aeeac749d3af873f4494a5a7a05ea115a8e853648f827d8134ebb50368",
+  "environment": {
+    "python": "3.13.18",
+    "system": "Linux",
+    "machine": "x86_64",
+    "release": "6.18.55+"
+  },
+  "compute": {
+    "acceleratorRequested": "cpu",
+    "internalDeadlineSeconds": 780,
+    "providerRuntimeBoundSeconds": 900,
+    "gpuUsedByProgram": false
+  },
+  "steps": [
+    {
+      "name": "git-init",
+      "command": [
+        "git",
+        "init",
+        "--quiet"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.122
+    },
+    {
+      "name": "git-fetch",
+      "command": [
+        "git",
+        "fetch",
+        "--depth=1",
+        "https://github.com/Niyam-Paneru/attended-browser-bridge.git",
+        "25352ba2f552e77bda3a6047bcc7a4121860c6b4"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 1.373
+    },
+    {
+      "name": "git-checkout",
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "FETCH_HEAD"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.067
+    },
+    {
+      "name": "git-identity",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.01
+    },
+    {
+      "name": "node-24.22.3",
+      "command": [
+        "/tmp/attended-bridge-verify-zoj5ls0x/node-v24.22.3-linux-x64/bin/node",
+        "--version"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.018
+    },
+    {
+      "name": "node-20.20.2",
+      "command": [
+        "/tmp/attended-bridge-verify-zoj5ls0x/node-v20.20.2-linux-x64/bin/node",
+        "--version"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.018
+    },
+    {
+      "name": "source-identity",
+      "command": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import {sourceIdentity} from './demo/source-identity.mjs'; console.log(JSON.stringify(sourceIdentity()))"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.117
+    },
+    {
+      "name": "tests-node-24.22.3",
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--test-reporter=tap"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 7.603
+    },
+    {
+      "name": "http-node-24.22.3",
+      "command": [
+        "npm",
+        "run",
+        "demo",
+        "--",
+        "/kaggle/working/attended-bridge-evidence/http-node-24.22.3.json"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.923
+    },
+    {
+      "name": "tests-node-20.20.2",
+      "command": [
+        "npm",
+        "test",
+        "--",
+        "--test-reporter=tap"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 7.355
+    },
+    {
+      "name": "http-node-20.20.2",
+      "command": [
+        "npm",
+        "run",
+        "demo",
+        "--",
+        "/kaggle/working/attended-bridge-evidence/http-node-20.20.2.json"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.82
+    },
+    {
+      "name": "install-playwright",
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 1.12
+    },
+    {
+      "name": "install-chromium",
+      "command": [
+        "npm",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 2.125
+    },
+    {
+      "name": "extract-chromium",
+      "command": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import c from '@sparticuz/chromium'; console.log(await c.executablePath())"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 2.177
+    },
+    {
+      "name": "browser-ui",
+      "command": [
+        "npm",
+        "run",
+        "test:ui",
+        "--",
+        "/kaggle/working/attended-bridge-evidence/ui.json"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 6.995
+    },
+    {
+      "name": "native-browser",
+      "command": [
+        "npm",
+        "run",
+        "demo:browser",
+        "--",
+        "/kaggle/working/attended-bridge-evidence/native-browser.json"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 23.959
+    },
+    {
+      "name": "source-identity-after",
+      "command": [
+        "node",
+        "--input-type=module",
+        "-e",
+        "import {sourceIdentity} from './demo/source-identity.mjs'; console.log(JSON.stringify(sourceIdentity()))"
+      ],
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.116
+    }
+  ],
+  "checks": {
+    "node-24.22.3": {
+      "tests": 64,
+      "pass": 64,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "node-20.20.2": {
+      "tests": 64,
+      "pass": 64,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "browserUi": 9,
+    "nativeBrowser": {
+      "scenarios": 14,
+      "executorProcesses": 22,
+      "receivedPosts": 5,
+      "savedTickets": 3,
+      "explicitRejections": 1,
+      "duplicatePosts": 0,
+      "result": "PASS"
+    }
+  },
+  "artifacts": {
+    "browser-package-lock.json": {
+      "sha256": "2d87d42f66e3f2f68d4680b4b5c4bc34352e8640effb4a3fa56b918b1e1b1785",
+      "bytes": 1086
+    },
+    "browser-ui.log": {
+      "sha256": "b6798482a779454fdbac4a727559fa52c046415ffc2fe517b0d65ae11960e9b7",
+      "bytes": 834
+    },
+    "extract-chromium.log": {
+      "sha256": "709d216ae6244da4a3b1c134b162d2dcadfc3553172a0ef11789d85421e1042a",
+      "bytes": 60
+    },
+    "git-checkout.log": {
+      "sha256": "41676e8f0960051b1dd05e8d684fea7d01e04cd3c1f16ed680948efb0607cfa4",
+      "bytes": 88
+    },
+    "git-fetch.log": {
+      "sha256": "4559e854826883ceb9222c0ba7fcb2758a083a6f4e51d433a11a514e93c3fb97",
+      "bytes": 137
+    },
+    "git-identity.log": {
+      "sha256": "7c012b5f12237d67ec6c955160f83ce14ef12401b59b7c3d102bcc0b7b054a98",
+      "bytes": 41
+    },
+    "git-init.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "http-node-20.20.2.json": {
+      "sha256": "b65fae011aa1b293f16eb0e2ce5eb034dee9544f601682ac3189f0baae5eb0de",
+      "bytes": 11161
+    },
+    "http-node-20.20.2.log": {
+      "sha256": "25af92db71827c19b5c65b5dbbecc8df59467c14341d8aae0a2e38c74637f22b",
+      "bytes": 849
+    },
+    "http-node-24.22.3.json": {
+      "sha256": "34659c7d83bac92ce3b38490f675d89be5a321cda688e1b4d24b73a1a5d2e338",
+      "bytes": 11161
+    },
+    "http-node-24.22.3.log": {
+      "sha256": "2593fef54474c97f5def1d8b648631e1075e24e1a34cd3c966613ad2f1f2cdd4",
+      "bytes": 849
+    },
+    "install-chromium.log": {
+      "sha256": "65c731cd02e19c79f6f5a3e84a4dd64a49acd6c47d2ee551d7cc9da191e8c96c",
+      "bytes": 24
+    },
+    "install-playwright.log": {
+      "sha256": "831156dc058db7d29ff3017fa4810588ee704eefbf47a3694ea578dc2c18b5f5",
+      "bytes": 27
+    },
+    "native-browser.json": {
+      "sha256": "2cdb77bcbc511a5589b0ed391462716caf7a8db49de6d76e142cbd6f975a4206",
+      "bytes": 51629
+    },
+    "native-browser.log": {
+      "sha256": "16cc15465477a2f12208aceeb4488ad3448f17846d466d2f19e11e3a644a0e40",
+      "bytes": 1467
+    },
+    "node-20.20.2.log": {
+      "sha256": "fa2f297fd185bb1c8acba036117f05240eaa1f42eeb8902e870982523ae06edf",
+      "bytes": 9
+    },
+    "node-24.22.3.log": {
+      "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14",
+      "bytes": 9
+    },
+    "source-identity-after.log": {
+      "sha256": "8c28c4bce08e8503756ba73529c3804e7a0e0a4c115845d3cf548c19b4e75014",
+      "bytes": 2729
+    },
+    "source-identity.log": {
+      "sha256": "8c28c4bce08e8503756ba73529c3804e7a0e0a4c115845d3cf548c19b4e75014",
+      "bytes": 2729
+    },
+    "tests-node-20.20.2.log": {
+      "sha256": "271eedca1e889b446fce79ed70852fa0f2e506ad30dfcb317dc77b0387a7fb13",
+      "bytes": 11323
+    },
+    "tests-node-24.22.3.log": {
+      "sha256": "07497c677e28049579ece06657b28886363d3a9bdf40df7a7c2974fe93908cd9",
+      "bytes": 12488
+    },
+    "ui.json": {
+      "sha256": "4791e5866386c929cd76364ebb145f5e7a2397da4c6397de61e891513a1b0c59",
+      "bytes": 9498
+    }
+  },
+  "sourceCommit": "25352ba2f552e77bda3a6047bcc7a4121860c6b4",
+  "nodeReleases": {
+    "24.22.3": {
+      "url": "https://nodejs.org/dist/v24.22.3/node-v24.22.3-linux-x64.tar.xz",
+      "archiveSha256": "4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb",
+      "binarySha256": "a7ec1b37e6ff9d187e4198c5b6df9a4eb1c74dd31804fb3bac55cc4ceca1ac01"
+    },
+    "20.20.2": {
+      "url": "https://nodejs.org/dist/v20.20.2/node-v20.20.2-linux-x64.tar.xz",
+      "archiveSha256": "df770b2a6f130ed8627c9782c988fda9669fa23898329a61a871e32f965e007d",
+      "binarySha256": "6295488653f0d93b0a157841746fef7e72cc4328cfb60c4bbe0ca2668a836ffd"
+    }
+  },
+  "source": {
+    "commit": "25352ba2f552e77bda3a6047bcc7a4121860c6b4",
+    "files": {
+      "src/bridge.js": "48b424b7ee6ce7457891adb8af40dc4d3ab218e90761fed4cbd86aa6217fd193",
+      "src/canonical.js": "ab37cc768dca51f6a3af0717ea0e6ad09e7d0bfa57e8a6f38af4f570a32b0c0e",
+      "src/durable-ledger.js": "b1877e7b298a585a0b19e62056f904635c606f0804da27bd932c4762484daea8",
+      "src/ledger.js": "36e14f79e9c993a12b5441d56423547f9ea89391c240ec1f868ba1bb7e0154e1",
+      "src/policy.js": "19dbc6261b01a00bd0e6dc93658a3b4d0cef38cfd9805da0d8c621e5539ee4ff",
+      "src/snapshot.js": "06567bb754f47594b2614b50d87ac1969f7924a52599c0045fd5af680d6b3ceb",
+      "demo/http.mjs": "fd2bc356db91563a75038533e8da5b56580081c8125e7fe890631414a6f4985d",
+      "demo/prove.mjs": "3cde211fcead1a372b214656135686a28ef29ef1771208cc7db52c1d58ac071a",
+      "demo/public/app.js": "b358e51df65fde2687e626854d210cc2083da14c9bd882b22b925a17ef701b6d",
+      "demo/public/index.html": "5c6e18b2441e7dda39045bd59b1897ae62fe7abba60524b26e0ca0b294ee7ad9",
+      "demo/public/style.css": "82f0a250ec126598b60a321ea84dbc668547450dae1182985a6231e07498699b",
+      "demo/record-demo.mjs": "1cb8da2a3c886eaf1c510b073519986661b65c07e3723661f70430bc7f7f8d74",
+      "demo/server.mjs": "435874d47c2438cbde5f7859ee7b66d5235e8f8b5ce7a4b7ac06da34d4aa0844",
+      "demo/source-identity.mjs": "b66a519003ba3bd995abb5cfd58bc9b5afd2878fbac805b72fb94cfcd5c4c58a",
+      "demo/store.mjs": "bd5cda6348bdf4301e61df169fa839ff2bf880dfe3543aa61db9aace86ca31c6",
+      "demo/verify-ui.mjs": "b94198de1f31e08c8ffeee52edf3664a82fbd60b1086d7e5aba6804b12599034",
+      "examples/browser-worker.mjs": "f1cababecd274b478d1fea14936dcaa3bbd4c66ac41bfca5e3e75bf11cb013de",
+      "examples/ticket-site.mjs": "9a04ed81ab2ba7d70a9382063a839641d49d779d089f1dab334490217cea9afb",
+      "examples/verify-browser.mjs": "fb9cfa05abd99c35fce1b021d51351aaa0e5305b145e20b7d457c1f9e83b51ed",
+      "test/bridge.test.js": "5fbd80417b8a7ac3956b1783a13e7be4291b93ad87843ee4ef0673b01c418227",
+      "test/demo-process.test.js": "ce85bb54604aaa440276792cf842d08e34bef257dfb15ca4aeb00f676494c43f",
+      "test/demo-server.test.js": "b39fc43c6b67f48f42393a962d4fb6d183c8077dca6479065a585a6165db42c3",
+      "test/durable-ledger.test.js": "04c13f4240b3c2c19cb4c74a47bea038982e8dd89b087249c98cf72a998c50ab",
+      "test/ledger.test.js": "6dfe9e6bf7ff5b389a01a0e51d63d99aba8dfcea257004f90d2c7fa7aeab3615",
+      "test/policy.test.js": "3534e03c21244ac1d1ad1e1153733b66f4e36b3c75883acdbb0f4855d5d460b1",
+      "test/snapshot.test.js": "1e31ab3662ff92681be7d9a3abb3ce6a25ab2f1dece9a0690d6065e36fe76911",
+      "test/source-identity.test.js": "7b70ab543add309a80d91b5f38fa8c1ae4689e0410352885aaff6b98b0dc12f2",
+      "package.json": "3371e2d687b93750e2c0aca7eab3113b8cbc8ebd936137fc7809578843f974a4",
+      "package-lock.json": "a6ae1400d19f353d630059c470e24edb5348bad9ac7bf378f8ad92d495ee2c55"
+    },
+    "sha256": "342822ff1cefcbe51823350f7df1b0b8ef9b5201a3fa5125926674d6d587f593"
+  },
+  "chromium": {
+    "package": "@sparticuz/chromium@158.0.1",
+    "binarySha256": "78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121",
+    "version": "158.0.8127.0"
+  },
+  "completedAt": "2026-12-09T12:02:03.126474+00:00",
+  "elapsedSeconds": 69.036
+}

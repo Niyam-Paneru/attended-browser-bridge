@@ -1,0 +1,14 @@
+
+> attended-browser-bridge@0.1.0 test:ui
+> node demo/verify-ui.mjs /kaggle/working/attended-bridge-evidence/ui.json
+
+PASS guided browser demo shows timeout, blocked repeat, and verified saved record
+PASS repeat button and page reload retain the operation without a second target POST
+PASS evidence JSON downloads from the visible page
+PASS 201 acknowledgement and failed readbacks stay unresolved; payload renders as text
+PASS explicit rejection is visibly distinct from an unknown write
+PASS missing record after disconnect remains unresolved and cannot replay
+PASS double-clicking the submit control does not create a second target POST
+PASS mobile and desktop layouts fit their viewport and keep actions reachable
+PASS no browser JavaScript exceptions or external resource requests
+PASS 9 browser UI checks (Chromium 158.0.8127.0)

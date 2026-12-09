@@ -1,0 +1,12 @@
+
+> attended-browser-bridge@0.1.0 demo
+> node demo/prove.mjs /kaggle/working/attended-bridge-evidence/http-node-24.22.3.json
+
+1. Saved, then the response deadline expired: ambiguous; target POSTs=1, saved tickets=1
+2. Same write attempted again; dispatch blocked: ambiguous; target POSTs=1, saved tickets=1
+3. Verification service unavailable; still unresolved: ambiguous; target POSTs=1, saved tickets=1
+4. Service reopened; duplicate still blocked: ambiguous; target POSTs=1, saved tickets=1
+5. Read-only lookup matched the stored receipt: committed; target POSTs=1, saved tickets=1
+6. Confirmed operation replay suppressed: committed; target POSTs=1, saved tickets=1
+Evidence written to /kaggle/working/attended-bridge-evidence/http-node-24.22.3.json
+PASS: one target POST, one saved ticket, a real timeout, verified readback, no duplicate write.

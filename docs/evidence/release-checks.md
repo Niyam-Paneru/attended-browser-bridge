@@ -1,5 +1,7 @@
 # Release checks — 9 December 2026
 
+This preserves the **original local portfolio release** review. The subsequent [Kaggle CPU verification](../kaggle.md) tested the evidence-attribution/export fixes and added one regression case, bringing the current suite to 64 tests on each of two Node versions. The original receipts and archive below retain their original bytes and source identities.
+
 ## Artifact identity
 
 - Reviewed local source/evidence commit: `4852eedd7ffdbd7bd526c019cce125a1a2159ee8`.

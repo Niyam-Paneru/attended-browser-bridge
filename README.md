@@ -10,9 +10,11 @@ This runnable JavaScript demo shows a safer answer: **remember the attempt, read
 
 [Watch the short recording](docs/media/demo.webm) · [Inspect the recording’s actual evidence](docs/media/recording.json) · [Verification and limits](docs/verification.md)
 
+The recording preserves the original demo run. The latest recorded acceptance evidence is the [Kaggle CPU run](docs/evidence/kaggle/report.json) below; the older recording and receipts have not been relabelled as a new run.
+
 ### Run it locally
 
-Install **Node.js 20 or newer** and Git. Node 24 is the version used for the checked-in evidence. Then run these three commands in a terminal, including Windows PowerShell:
+Install **Node.js 20 or newer** and Git. The recorded CPU run tested Node 20.20.2 and 24.22.3 on Linux. These setup commands also use syntax accepted by Windows PowerShell; Windows execution has not been tested:
 
 ```sh
 git clone https://github.com/Niyam-Paneru/attended-browser-bridge.git
@@ -46,7 +48,23 @@ npm run demo -- demo-evidence.json
 
 `npm test` exercises the policy/core, durable ledger, real HTTP failures, and an actual killed-and-restarted server process. `npm run demo` runs a short command-line proof against temporary local storage and fails if the save/timeout order, readback, or duplicate counts are wrong. It does **not** claim to launch a browser.
 
-The included [test output](docs/evidence/tests.txt), [HTTP proof](docs/evidence/demo.json), [UI proof](docs/evidence/ui.json), and [native-form proof](docs/evidence/native-browser.json) are recorded runs, not a live CI badge. Regenerate them to check your checkout. [The verification record](docs/verification.md) maps the requirements to executable checks and explains source hashes.
+### Recorded Kaggle CPU verification
+
+On **9 December 2026**, a Kaggle CPU notebook ran the exact public source at [commit `25352ba2f552`](https://github.com/Niyam-Paneru/attended-browser-bridge/commit/25352ba2f552e77bda3a6047bcc7a4121860c6b4). The downloaded [report](docs/evidence/kaggle/report.json) records **PASS**:
+
+| Check | Observed result | Evidence |
+| --- | --- | --- |
+| Complete Node test suite, Node 20.20.2 | 64 passed; 0 failed, skipped or cancelled | [Test log](docs/evidence/kaggle/tests-node-20.20.2.log) |
+| Complete Node test suite, Node 24.22.3 | 64 passed; 0 failed, skipped or cancelled | [Test log](docs/evidence/kaggle/tests-node-24.22.3.log) |
+| Real HTTP timeout/recovery proof | Passed on both Node versions | [Node 20 receipt](docs/evidence/kaggle/http-node-20.20.2.json) · [Node 24 receipt](docs/evidence/kaggle/http-node-24.22.3.json) |
+| Interactive browser checks | 9 passed, including reload recovery, double-click and layout checks | [UI receipt](docs/evidence/kaggle/ui.json) |
+| Native-form browser scenarios | 14 passed across 22 worker processes; 0 duplicate target POSTs | [Native-form receipt](docs/evidence/kaggle/native-browser.json) |
+
+The browser run used Chromium **158.0.8127.0** on Linux x64. The report contains the exact source and dependency hashes, per-command results, and a manifest of 22 artifacts; all downloaded artifact sizes and hashes matched it. This is a recorded run, not a live CI badge or proof of every Node/browser release.
+
+**[Repeat the exact CPU run](docs/kaggle.md)** by pasting the pinned launcher into a fresh Kaggle CPU Python notebook with internet enabled. No credentials, dataset, GPU or paid API are needed by the launcher. The [provider receipt export](docs/evidence/kaggle/provider-receipt.json) records completion and confirmed compute stop, with zero GPU reservation. Actual per-run CPU usage was not supplied by the provider; the report’s elapsed time is not a billing measurement. The private-notebook receipt export is not a provider-signed public attestation.
+
+The original [63-test log](docs/evidence/tests.txt), [HTTP receipt](docs/evidence/demo.json), [UI receipt](docs/evidence/ui.json), [native-form receipt](docs/evidence/native-browser.json), and recording remain historical evidence for their original source. The new run includes the source-identity regression test and native evidence-directory fix. [The verification record](docs/verification.md) maps claims to exact source identities and executable checks.
 
 ### Challenge it
 
@@ -110,6 +128,6 @@ This is a **complete local portfolio demonstration**, with a synthetic ticket se
 
 The guarantees apply to **the same operation ID, one running demo server, and retained trusted local storage**. A new ID is a new operation. Deleting or editing evidence defeats that boundary. The tests establish Linux process-restart behavior, not power-loss durability, network-filesystem safety, hostile-local-user protection, or distributed transactions. Windows/macOS behavior is not claimed as tested. The UI’s grant is synthetic; the native adapter and core tests cover permission and freshness checks.
 
-The app uses local CPU, disk, and HTTP only. Browser/dependency downloads need internet during optional setup; there are no runtime API charges or cloud resources. CircleCI jobs are **disabled by default** and require an explicit pipeline parameter, so normal pushes do not consume its credits. There is no hosted deployment in this deliverable.
+The app uses local CPU, disk, and HTTP only and does not create cloud resources. Browser/dependency downloads need internet during optional setup; the app calls no paid API. The optional Kaggle verification uses a bounded CPU notebook: no GPU or TPU was requested, and zero GPU seconds were reserved. Unreported provider CPU usage is not treated as measured zero. CircleCI jobs are **disabled by default** and require an explicit pipeline parameter, so normal pushes do not consume its credits. There is no hosted deployment in this deliverable.
 
 [Security boundary](SECURITY.md) · [Provenance and licences](PROVENANCE.md) · [MIT licence](LICENSE)
