@@ -1,20 +1,12 @@
 # Attended Browser Bridge
 
-## A timeout isn’t a verdict.
+A local browser demo for the moment after you click **Submit** and the page times out. The server has already saved your ticket. A second click is a perfectly reasonable human response, so the bridge has to handle it.
 
-The server saved your form. The response never arrived. Do you press **Submit** again?
+[Run it locally](#run-it-locally) · [Watch the replay](docs/media/demo.gif) · [Inspect the event log](docs/media/recording.json)
 
-This runnable JavaScript demo shows a safer answer: **remember the attempt, read back the result, and suppress the repeated write**. The button does not get another turn just because its first reply went missing.
+## Run it locally
 
-![Recorded local demo: a saved ticket, a response timeout, a blocked repeat, and matching verification](docs/media/demo.gif)
-
-[Watch the short recording](docs/media/demo.webm) · [Inspect the recording’s actual evidence](docs/media/recording.json) · [Verification and limits](docs/verification.md)
-
-The recording preserves the original demo run. The latest recorded acceptance evidence is the [Kaggle CPU run](docs/evidence/kaggle/report.json) below; the older recording and receipts have not been relabelled as a new run.
-
-### Run it locally
-
-Install **Node.js 20 or newer** and Git. The recorded CPU run tested Node 20.20.2 and 24.22.3 on Linux. These setup commands also use syntax accepted by Windows PowerShell; Windows execution has not been tested:
+With Git and **Node.js 20+**, run these three commands. The demo uses Node’s built-in modules.
 
 ```sh
 git clone https://github.com/Niyam-Paneru/attended-browser-bridge.git
@@ -22,31 +14,31 @@ cd attended-browser-bridge
 npm start
 ```
 
-Open **http://127.0.0.1:4173** and click **Run short demo**. No `npm install`, account, API key, Docker, hosted database, or paid service is needed for the local app. All app assets are served locally. Stop with **Ctrl+C**.
+Open **http://127.0.0.1:4173** and click **Run short demo**. Watch the ticket counter when the reply times out and again when the bridge tries to repeat the write. It should stay at **one**. Press **Ctrl+C** to stop.
 
-If the port is occupied, use `npm start -- --port 4175` and open the exact URL printed by the command. State lives in `.demo-data/` and survives a server restart. Use `npm start -- --data-dir .demo-data-other` for a separate sandbox. A separate data directory starts a separate history; it is not recovery of an unresolved write.
+[![The local demo after verification. One target POST, one stored ticket, zero duplicate requests.](docs/media/ticket-receipt.png)](docs/media/demo.gif)
 
 ### What the short demo actually does
 
-1. The browser retains a stable operation ID and sends the form to the local bridge.
-2. The bridge saves its intent and dispatch boundary before sending **one real HTTP POST** to the ticket service.
-3. The service saves and flushes the ticket, then withholds its response for 4 seconds.
-4. The bridge’s 900 ms deadline expires and it aborts the request. The outcome stays **unresolved**, even though the server panel shows a saved ticket.
-5. Trying the same operation again is blocked before another target POST.
-6. A separate HTTP GET matches the operation ID and exact summary against the persisted receipt. Only then does the bridge mark the result **verified saved**.
+1. **Save.** The ticket service stores the ticket. It holds the response for four seconds, longer than the bridge’s 900 ms timeout.
+2. **Try again.** The bridge finds the original operation ID in its journal and blocks another POST. It still needs to learn whether that ticket was saved.
+3. **Look it up.** A separate GET matches the operation ID and ticket summary against the stored receipt. The bridge can now show **verified saved**.
 
-The timeline is generated from recorded events with sequence numbers, timestamps, and sources. **Download JSON** exposes the same operation, events, durable journal, receipt, and counts shown on the page. The recording above uses actual browser frames, not illustrated success states.
+Try **Challenge the readback** with a mismatched result. The operation stays unresolved. **New example** starts a different operation. The guarantee covers one server, the same operation ID and retained local storage.
 
 ### Reproduce the proof
-
-These commands need only Node and the checkout:
 
 ```sh
 npm test
 npm run demo -- demo-evidence.json
 ```
 
-`npm test` exercises the policy/core, durable ledger, real HTTP failures, and an actual killed-and-restarted server process. `npm run demo` runs a short command-line proof against temporary local storage and fails if the save/timeout order, readback, or duplicate counts are wrong. It does **not** claim to launch a browser.
+The second command runs a real HTTP timeout and writes the result to JSON. For the recorded browser run, open the [video](docs/media/demo.webm) or its [event log](docs/media/recording.json). For setup options, use `npm start -- --help`. The default data directory is `.demo-data/`. To use a different port, run `npm start -- --port 4175`.
+
+[Architecture](docs/architecture.md) · [Failure modes](docs/failure-modes.md) · [Verification and limits](docs/verification.md)
+
+<details>
+<summary>Recorded verification, browser tests and implementation notes</summary>
 
 ### Recorded Kaggle CPU verification
 
@@ -131,3 +123,5 @@ The guarantees apply to **the same operation ID, one running demo server, and re
 The app uses local CPU, disk, and HTTP only and does not create cloud resources. Browser/dependency downloads need internet during optional setup; the app calls no paid API. The optional Kaggle verification uses a bounded CPU notebook: no GPU or TPU was requested, and zero GPU seconds were reserved. Unreported provider CPU usage is not treated as measured zero. CircleCI jobs are **disabled by default** and require an explicit pipeline parameter, so normal pushes do not consume its credits. There is no hosted deployment in this deliverable.
 
 [Security boundary](SECURITY.md) · [Provenance and licences](PROVENANCE.md) · [MIT licence](LICENSE)
+
+</details>
