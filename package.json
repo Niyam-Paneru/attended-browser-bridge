@@ -8,7 +8,11 @@
   },
   "scripts": {
     "test": "node --test",
-    "demo": "node examples/verify-browser.mjs"
+    "start": "node demo/server.mjs",
+    "demo": "node demo/prove.mjs",
+    "demo:browser": "node examples/verify-browser.mjs",
+    "demo:record": "node demo/record-demo.mjs",
+    "test:ui": "node demo/verify-ui.mjs"
   },
   "license": "MIT",
   "description": "Policy and effect-state core for attended browser writes: fresh snapshots, expiring grants, and no blind replay.",

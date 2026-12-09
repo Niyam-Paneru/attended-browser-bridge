@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A local, inspectable demonstration of recovering an uncertain browser write without blindly submitting it again.">
+    <title>Attended Browser Bridge — one write, visible evidence</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#ticket-form">Skip to the demonstration</a>
+    <header class="site-header page-width">
+      <a class="brand" href="/" aria-label="Attended Browser Bridge home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Attended Browser Bridge</span>
+      </a>
+      <div class="header-links">
+        <span class="local-label"><span aria-hidden="true"></span> Local demonstration</span>
+        <a href="https://github.com/Niyam-Paneru/attended-browser-bridge" target="_blank" rel="noreferrer">Source <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <main class="page-width">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">An engineering study by Niyam Paneru</p>
+          <h1 id="page-title">A timeout isn’t a verdict.</h1>
+          <p class="intro-copy">The server saves your ticket. The response never arrives.<br class="desktop-break"> See how the bridge finds the result without sending the write again.</p>
+        </div>
+        <div class="demo-shortcut">
+          <button id="run-demo" class="button dark" type="button"><span aria-hidden="true">›</span> Run short demo</button>
+          <p>Real local requests. Inspect every step.</p>
+        </div>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div id="error" class="error" role="alert" hidden></div>
+      <noscript><p class="error">Enable JavaScript to run this interactive demo. The repository also includes a command-line demonstration.</p></noscript>
+
+      <section class="workbench" aria-label="Write recovery demonstration">
+        <div class="workbench-heading">
+          <div><span class="section-index">01</span><h2>One ticket. One operation.</h2></div>
+          <span class="fixture-label">Synthetic support desk</span>
+        </div>
+
+        <div class="workbench-grid">
+          <section class="form-panel" aria-labelledby="form-title">
+            <div class="panel-label"><span class="small-dot" aria-hidden="true"></span> Browser form</div>
+            <h3 id="form-title">Try the uncertain write.</h3>
+            <p class="panel-description">Choose a failure, then follow the evidence.</p>
+            <form id="ticket-form">
+              <label for="summary">Ticket summary</label>
+              <textarea id="summary" name="summary" rows="2" maxlength="160" required>Reset notification preferences</textarea>
+
+              <label for="mode">Server behavior</label>
+              <select id="mode" name="mode">
+                <option value="timeout-after-save">Save, then withhold the response</option>
+                <option value="normal">Save and respond normally</option>
+                <option value="reject">Explicitly reject the ticket</option>
+                <option value="disconnect-before-save">Disconnect before saving</option>
+              </select>
+              <p id="mode-description" class="field-help">The write completes before the client’s deadline expires.</p>
+
+              <div class="operation-box">
+                <div><label for="operation-id">Operation ID</label><span class="key-tag">Stable across retries</span></div>
+                <output id="operation-id" class="mono"></output>
+              </div>
+
+              <button id="submit-ticket" class="button dark full-width" type="submit">Submit one ticket <span aria-hidden="true">→</span></button>
+            </form>
+
+            <div class="followup-actions">
+              <button id="verify-result" class="button teal full-width" type="button" disabled>Verify saved result <span aria-hidden="true">→</span></button>
+              <button id="retry-write" class="button outline full-width" type="button" disabled>Try same write again</button>
+              <p class="field-help">A retry keeps the same ID. An uncertain attempt stays blocked until it can be verified.</p>
+            </div>
+
+            <details class="fault-controls">
+              <summary>Challenge the readback</summary>
+              <label for="readback-fault">Verification response</label>
+              <select id="readback-fault">
+                <option value="none">Matching server record</option>
+                <option value="unavailable">Service unavailable</option>
+                <option value="mismatch">Different payload</option>
+                <option value="absent">No record returned</option>
+              </select>
+              <p class="field-help">A failed or mismatched lookup must leave the outcome unresolved.</p>
+            </details>
+          </section>
+
+          <section class="evidence-panel" aria-labelledby="evidence-title">
+            <div class="evidence-heading">
+              <div class="panel-label">Bridge decision</div>
+              <span id="state-badge" class="state-badge ready">Ready</span>
+            </div>
+            <h3 id="evidence-title">No request sent.</h3>
+            <p id="state-explanation" class="state-explanation">Start with the form or run the guided demo. The timeline and counters come from this server’s recorded events.</p>
+
+            <div class="phase-strip" aria-label="Recorded write phases">
+              <div id="phase-attempt" class="phase"><span aria-hidden="true">1</span><div>Attempt<small>Not recorded</small></div></div>
+              <div id="phase-response" class="phase"><span aria-hidden="true">2</span><div>Response<small>Not observed</small></div></div>
+              <div id="phase-verified" class="phase"><span aria-hidden="true">3</span><div>Verification<small>Not performed</small></div></div>
+            </div>
+
+            <div class="counters" aria-label="Ticket service counters for this operation">
+              <div><output id="count-posts">0</output><span>Target POSTs</span></div>
+              <div><output id="count-saved">0</output><span>Stored tickets</span></div>
+              <div><output id="count-rejected">0</output><span>Rejections</span></div>
+              <div><output id="count-duplicates">0</output><span>Duplicate requests</span></div>
+            </div>
+
+            <div class="timeline-heading"><h4>Event timeline</h4><span id="event-count">No events yet</span></div>
+            <div id="timeline-empty" class="timeline-empty"><span aria-hidden="true">↳</span><p>Your evidence starts here.<small>No simulated timeline entries or preset success states.</small></p></div>
+            <ol id="timeline" class="timeline" aria-label="Recorded events in sequence"></ol>
+            <div class="timeline-footer">
+              <span><span class="timeline-dot" aria-hidden="true"></span> Recorded by the local service</span>
+              <a id="download-evidence" href="#" download aria-disabled="true" tabindex="-1">Download JSON <span aria-hidden="true">↓</span></a>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="below-workbench" aria-label="Stored result and next example">
+        <details id="record-details" class="record-details">
+          <summary>Inspect the persisted record <span id="record-label">None yet</span></summary>
+          <pre id="record-json">No server record exists for this operation yet.</pre>
+        </details>
+        <div class="new-example">
+          <button id="new-example" class="text-button" type="button">New example <span aria-hidden="true">→</span></button>
+          <p>Creates a different operation with a new ID.</p>
+        </div>
+      </section>
+
+      <section class="explanation-grid" aria-label="What the demonstration proves">
+        <article><span class="section-index">01 / INTENT</span><h2>Remember before sending.</h2><p>The bridge persists the operation before the target write. Repeating that ID does not dispatch a second write.</p></article>
+        <article><span class="section-index">02 / UNCERTAINTY</span><h2>Keep “unknown” honest.</h2><p>A timeout is a transport result. The server may have saved the ticket, even when the client received nothing.</p></article>
+        <article><span class="section-index">03 / EVIDENCE</span><h2>Read before resolving.</h2><p>A separate lookup must match the operation and its payload. Unavailable, missing or different records do not confirm success.</p></article>
+      </section>
+
+      <footer class="site-footer">
+        <p>Local HTTP · Synthetic data · No account or API key</p>
+        <p>Scope: one operation ID and trusted local storage. A new ID is a new operation. This is a reproducible demonstration, not a production browser agent.</p>
+      </footer>
+    </main>
+  </body>
+</html>

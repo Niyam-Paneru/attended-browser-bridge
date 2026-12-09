@@ -3,3 +3,8 @@ node_modules/
 .env.*
 *.log
 coverage/
+.demo-data/
+demo-evidence.json
+browser-evidence.json
+playwright-report/
+test-results/

@@ -1,0 +1,15 @@
+{
+  "candidate": "4852eedd7ffdbd7bd526c019cce125a1a2159ee8",
+  "result": "PASS",
+  "command": "npm start -- --port 0 --data-dir [temporary]",
+  "installedDependencies": false,
+  "httpStatus": 200,
+  "config": {
+    "origin": "http://127.0.0.1:38537",
+    "timeoutMs": 900,
+    "holdMs": 4000,
+    "revision": 1
+  },
+  "stdout": "\n> attended-browser-bridge@0.1.0 start\n> node demo/server.mjs --port 0 --data-dir /tmp/bridge-cli-review-JmrcCk\n\nAttended Browser Bridge\nOpen http://127.0.0.1:38537\nSynthetic local data: /tmp/bridge-cli-review-JmrcCk\nNo accounts, remote APIs or hosted services. Ctrl+C to stop.\n",
+  "stderr": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n"
+}
