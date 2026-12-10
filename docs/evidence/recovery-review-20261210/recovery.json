@@ -1,0 +1,82 @@
+{
+  "result": "PASS",
+  "scope": "Linux Chromium browser storage recovery; not Windows or multi-tab atomicity",
+  "completedAt": "2026-12-10T08:49:17.536Z",
+  "node": "v24.22.3",
+  "chromium": "143.0.7499.0",
+  "source": {
+    "commit": "2b448a981a935ef7b128e110301eb6cbcca94fc7",
+    "files": {
+      "src/bridge.js": "48b424b7ee6ce7457891adb8af40dc4d3ab218e90761fed4cbd86aa6217fd193",
+      "src/canonical.js": "ab37cc768dca51f6a3af0717ea0e6ad09e7d0bfa57e8a6f38af4f570a32b0c0e",
+      "src/durable-ledger.js": "b1877e7b298a585a0b19e62056f904635c606f0804da27bd932c4762484daea8",
+      "src/ledger.js": "36e14f79e9c993a12b5441d56423547f9ea89391c240ec1f868ba1bb7e0154e1",
+      "src/policy.js": "19dbc6261b01a00bd0e6dc93658a3b4d0cef38cfd9805da0d8c621e5539ee4ff",
+      "src/snapshot.js": "06567bb754f47594b2614b50d87ac1969f7924a52599c0045fd5af680d6b3ceb",
+      "demo/http.mjs": "fd2bc356db91563a75038533e8da5b56580081c8125e7fe890631414a6f4985d",
+      "demo/prove.mjs": "3cde211fcead1a372b214656135686a28ef29ef1771208cc7db52c1d58ac071a",
+      "demo/public/app.js": "15310d96d0552ebea12a33bed631c843b835d52781450f911c72d2e4911dedd9",
+      "demo/public/index.html": "58328a0be3fa758286508f44edf2d9b6ba415b569c2a73272d020027e1ee4fd6",
+      "demo/public/style.css": "2defbca7e89103cf571fb2390ed3e097a772fc7738467a93af0ee49e7916b910",
+      "demo/record-demo.mjs": "1cb8da2a3c886eaf1c510b073519986661b65c07e3723661f70430bc7f7f8d74",
+      "demo/server.mjs": "435874d47c2438cbde5f7859ee7b66d5235e8f8b5ce7a4b7ac06da34d4aa0844",
+      "demo/source-identity.mjs": "b66a519003ba3bd995abb5cfd58bc9b5afd2878fbac805b72fb94cfcd5c4c58a",
+      "demo/store.mjs": "bd5cda6348bdf4301e61df169fa839ff2bf880dfe3543aa61db9aace86ca31c6",
+      "demo/verify-recovery.mjs": "61ec4187a154e3fdac1fd3dcd42967b8266a9ac254dd3ed14875ddb73d5bddb5",
+      "demo/verify-ui.mjs": "b94198de1f31e08c8ffeee52edf3664a82fbd60b1086d7e5aba6804b12599034",
+      "examples/browser-worker.mjs": "f1cababecd274b478d1fea14936dcaa3bbd4c66ac41bfca5e3e75bf11cb013de",
+      "examples/ticket-site.mjs": "9a04ed81ab2ba7d70a9382063a839641d49d779d089f1dab334490217cea9afb",
+      "examples/verify-browser.mjs": "fb9cfa05abd99c35fce1b021d51351aaa0e5305b145e20b7d457c1f9e83b51ed",
+      "test/bridge.test.js": "5fbd80417b8a7ac3956b1783a13e7be4291b93ad87843ee4ef0673b01c418227",
+      "test/demo-process.test.js": "ce85bb54604aaa440276792cf842d08e34bef257dfb15ca4aeb00f676494c43f",
+      "test/demo-server.test.js": "b39fc43c6b67f48f42393a962d4fb6d183c8077dca6479065a585a6165db42c3",
+      "test/durable-ledger.test.js": "04c13f4240b3c2c19cb4c74a47bea038982e8dd89b087249c98cf72a998c50ab",
+      "test/ledger.test.js": "6dfe9e6bf7ff5b389a01a0e51d63d99aba8dfcea257004f90d2c7fa7aeab3615",
+      "test/policy.test.js": "3534e03c21244ac1d1ad1e1153733b66f4e36b3c75883acdbb0f4855d5d460b1",
+      "test/snapshot.test.js": "1e31ab3662ff92681be7d9a3abb3ce6a25ab2f1dece9a0690d6065e36fe76911",
+      "test/source-identity.test.js": "7b70ab543add309a80d91b5f38fa8c1ae4689e0410352885aaff6b98b0dc12f2",
+      "package.json": "58dae52643b2ed512a12ed46bf04efedbf818f72f68a328e3d9a640d3b220f36",
+      "package-lock.json": "a6ae1400d19f353d630059c470e24edb5348bad9ac7bf378f8ad92d495ee2c55"
+    },
+    "sha256": "a0edc4b787c69bba4f55eb22e88047f7e8e7aba38d4674d2c9e9d52175b2262c"
+  },
+  "checks": [
+    {
+      "name": "damaged and unsupported browser records are preserved; no new identity or write",
+      "result": "PASS"
+    },
+    {
+      "name": "recovery controls fit narrow and desktop viewports",
+      "result": "PASS"
+    },
+    {
+      "name": "absent server lookup leaves recovery blocked and preserves the damaged record",
+      "result": "PASS"
+    },
+    {
+      "name": "mismatched lookup cannot replace the damaged browser record",
+      "result": "PASS"
+    },
+    {
+      "name": "known ID is recovered through a GET; separate verification confirms the original ticket",
+      "result": "PASS"
+    },
+    {
+      "name": "an intervening browser-storage change blocks dispatch without overwriting it",
+      "result": "PASS"
+    },
+    {
+      "name": "failed recovery persistence keeps the original bytes and submits no ticket",
+      "result": "PASS"
+    },
+    {
+      "name": "denied storage reads show recovery without minting an ID or submitting",
+      "result": "PASS"
+    },
+    {
+      "name": "valid retained underscore IDs remain compatible with the server contract",
+      "result": "PASS"
+    }
+  ],
+  "browserErrors": []
+}

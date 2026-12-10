@@ -92,3 +92,7 @@ Local environment: Linux, Node 24.22.3, Playwright 1.62.1, Chromium 143.0.7499.0
 Review was performed by the implementing agent, not an independent reviewer. The candidate is a draft PR on `fix/browser-operation-recovery-20261210`; no merge or hosted release. No cloud compute job or paid service was started. Browser/server/worker test processes terminate in their finalizers. Next review the exact PR and run the documented checks on Windows before claiming that platform tested.
 
 The [WHATWG Web Storage contract](https://html.spec.whatwg.org/multipage/webstorage.html) explicitly warns against assuming a cross-context lock and specifies storage read/write exceptions. No upstream implementation code or crawler retry library was copied.
+
+### Focused follow-up review
+
+A config lookup returning HTTP 404 during a denied browser-storage read incorrectly displayed a retained-ID message. Storage recovery now takes precedence. When another tab changes the saved operation, the page disables the retry control as well as blocking dispatch. The [recovery receipt](evidence/recovery-review-20261210/recovery.json) and [UI receipt](evidence/recovery-review-20261210/ui.json) cover the changed source on Linux Chromium. The earlier 64 core tests, native-form and timeout receipts above retain their original source identities. Windows acceptance requires a completed Windows job with its own logs.

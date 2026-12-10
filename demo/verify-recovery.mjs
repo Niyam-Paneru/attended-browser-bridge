@@ -93,6 +93,7 @@ try {
   assert.equal(await raw(), foreign);
   assert.equal(requests.length, beforeConflict);
   assert.equal(await page.locator('#new-example').isDisabled(), true);
+  assert.equal(await page.locator('#retry-write').isDisabled(), true);
   pass('an intervening browser-storage change blocks dispatch without overwriting it');
 
   // A quota/security exception on write must preserve the prior bytes, even after a successful GET.
@@ -110,7 +111,7 @@ try {
   const denied = await browser.newContext();
   await denied.addInitScript(() => { Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('denied', 'SecurityError'); } }); });
   const deniedPage = await denied.newPage();
-  await deniedPage.route('**/api/config', route => route.fulfill({status:503,json:{error:'unavailable'}}));
+  await deniedPage.route('**/api/config', route => route.fulfill({status:404,json:{error:'unavailable'}}));
   deniedPage.on('pageerror', e => errors.push(e.message));
   const deniedWrites=[];
   deniedPage.on('request', r => {if(r.method()!=='GET') deniedWrites.push(r.url());});

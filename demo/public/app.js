@@ -104,7 +104,7 @@ function updateControls() {
   $("mode").disabled = initializing || storageBlocked || operation.started || busy;
   $("submit-ticket").disabled = initializing || operation.started || busy || !storageAvailable;
   $("verify-result").disabled = initializing || !operation.started || busy;
-  $("retry-write").disabled = initializing || !operation.started || busy;
+  $("retry-write").disabled = initializing || storageBlocked || !operation.started || busy;
   $("readback-fault").disabled = initializing || storageBlocked || busy;
   $("new-example").disabled = initializing || storageBlocked || busy;
   $("run-demo").disabled = initializing || busy || operation.started || !storageAvailable;
@@ -419,11 +419,13 @@ async function initialize() {
       message("Restored the same operation ID and read its server state. No write was sent during page recovery.");
     }
   } catch (error) {
-    message(error.status === 404
-      ? "This browser remembers an operation that this data directory does not contain. Its ID is retained; no write was sent during recovery."
-      : storageBlocked
-        ? "The local service could not be read, and browser storage still needs recovery. Restore access and reload. No ticket was submitted during recovery."
-        : "The local service could not be read. Check that npm start is running, then reload this page. The operation ID is retained.", true);
+    let detail = "The local service could not be read. Check that npm start is running, then reload this page. The operation ID is retained.";
+    if (storageBlocked) {
+      detail = "The local service could not be read, and browser storage still needs recovery. Restore access and reload. No ticket was submitted during recovery.";
+    } else if (error.status === 404) {
+      detail = "The local lookup was unavailable. Its operation ID is retained; no write was sent during recovery.";
+    }
+    message(detail, true);
   } finally {
     initializing = false;
     updateControls();
