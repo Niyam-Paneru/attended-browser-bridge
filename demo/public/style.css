@@ -25,7 +25,7 @@ body {
   font:15px/1.55 var(--sans);
   -webkit-font-smoothing:antialiased;
 }
-button,input,textarea,select {
+button,input,input[type="text"],textarea,select {
   font:inherit;
 }
 button,a,input,textarea,select,summary {
@@ -304,7 +304,7 @@ label {
   font-weight:650;
   margin:17px 0 7px;
 }
-textarea,select {
+input[type="text"],textarea,select {
   display:block;
   width:100%;
   border:1px solid #cdd2c7;
@@ -319,7 +319,7 @@ textarea {
   resize:vertical;
   min-height:76px;
 }
-textarea:disabled,select:disabled {
+input:disabled,textarea:disabled,select:disabled {
   opacity:1;
   background:#f0f2eb;
   color:#727a73;
@@ -1058,3 +1058,8 @@ select {
     transition:none!important;
   }
 }
+
+#recovery-form { display:flex; flex-wrap:wrap; align-items:end; gap:12px; }
+#recovery-form label { width:100%; margin-bottom:0; }
+#recovery-id { flex:1 1 220px; min-width:0; }
+#storage-recovery .button { white-space:normal; }

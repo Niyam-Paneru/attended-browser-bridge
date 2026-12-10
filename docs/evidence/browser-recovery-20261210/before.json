@@ -1,0 +1,10 @@
+{
+  "base": "f8446ed2c886dbdda68992aaabc40b768982100b",
+  "input": "{damaged-record",
+  "observed": {
+    "raw": "{\"operationId\":\"8111b7a7-dcca-4ca8-a3e4-014baab3a21b\",\"summary\":\"Reset notification preferences\",\"mode\":\"timeout-after-save\",\"started\":false}",
+    "submitEnabled": true,
+    "badge": "Ready"
+  },
+  "defectReproduced": true
+}
