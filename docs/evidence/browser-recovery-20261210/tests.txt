@@ -1,0 +1,78 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> attended-browser-bridge@0.1.0 test
+> node --test
+
+✔ canonical fingerprints ignore object key order (1.363062ms)
+✔ missing grant denies (4.765372ms)
+✔ wrong origin denies (0.183157ms)
+✔ wrong action denies (0.165202ms)
+✔ expired grant denies (0.350114ms)
+✔ stale snapshot blocks before intent is recorded (4.905596ms)
+✔ invalid clock blocks before intent is recorded (0.275904ms)
+✔ unbounded snapshot age blocks before intent is recorded (0.164318ms)
+✔ fresh effect becomes one ready write (0.708756ms)
+✔ unresolved intent blocks replay (4.888229ms)
+✔ committed effect is idempotent (0.466275ms)
+✔ an actual process killed after saving recovers by readback and never sends a second target POST (2284.321829ms)
+ℹ {"platform":"linux","interruptedPid":111,"restartedPid":133,"interruptionSignal":"SIGKILL","callerOutcome":"transport_error","initialOrigin":"http://127.0.0.1:32945","restartedOrigin":"http://127.0.0.1:40313","targetPosts":1,"savedTickets":1}
+✔ a successful HTTP write is unresolved until matching business readback (293.666204ms)
+✔ a real response timeout happens after one save; verification never resubmits (169.952985ms)
+✔ unavailable, mismatched, and absent readbacks cannot turn a saved write into confirmed success (196.108366ms)
+✔ an explicit persisted rejection is distinct from a transport failure and cannot be replayed (64.350165ms)
+✔ injected mismatches differ from every valid summary, including the former fixed fault text (177.009956ms)
+✔ journal write failures after dispatch or readback report storage errors without replay (123.694257ms)
+✔ disconnect before save and an empty readback remain unresolved without a retry (40.446613ms)
+✔ reusing an operation ID with changed content conflicts without modifying the saved record (33.078512ms)
+✔ competing identical commands dispatch once and concurrent readbacks resolve idempotently (261.720597ms)
+✔ the ticket service returns the original receipt for concurrent duplicate POSTs without another saved ticket (143.089565ms)
+✔ a direct service POST cannot overwrite an existing operation with a different summary (37.260858ms)
+✔ server restart preserves confirmed and unresolved operations without redispatch (132.811483ms)
+✔ downloaded evidence contains the actual operation, ordered events, journal, and target counts (166.416837ms)
+✔ unknown operations and verification never create a write (183.905606ms)
+✔ invalid IDs, summaries, modes, and verification faults fail before dispatch (164.640809ms)
+✔ non-JSON, malformed JSON, and oversized bodies are rejected without reserving an operation (107.236938ms)
+✔ foreign origins and an unexpected Host cannot issue local writes (94.281304ms)
+✔ a corrupt operation request fails closed without deleting evidence or replaying (136.346657ms)
+✔ a corrupt terminal resolution cannot authorize another write or report verified success (136.990265ms)
+✔ intent survives reopening and exclusive second reservation fails (24.238565ms)
+✔ confirmation requires dispatch; ack is not confirmation (14.816599ms)
+✔ dispatch is single-use even with another ledger instance (2.532214ms)
+✔ rejection is terminal and distinct from unknown (34.637871ms)
+✔ truncated terminal record cannot be mistaken for success or a new write (1.898156ms)
+✔ interrupted directory reservation remains ambiguous even without intent bytes (27.266939ms)
+✔ corrupt acknowledgement cannot silently resolve or permit a new intent (3.78423ms)
+✔ public bridge gracefully denies a competing reservation (5.19711ms)
+✔ intent creates ambiguous state until committed (4.755623ms)
+✔ commit requires an existing intent (9.918086ms)
+✔ committed effect stays committed (0.290862ms)
+✔ origin outside grant is denied (18.082907ms)
+✔ action outside grant is denied (1.186225ms)
+✔ expired grant is denied (0.72987ms)
+✔ invalid clock NaN cannot authorize a write (12.684368ms)
+✔ invalid clock Infinity cannot authorize a write (0.338549ms)
+✔ invalid clock -Infinity cannot authorize a write (0.727332ms)
+✔ invalid now=NaN cannot prove freshness (10.951821ms)
+✔ invalid now=Infinity cannot prove freshness (6.220641ms)
+✔ invalid now=-Infinity cannot prove freshness (0.320127ms)
+✔ invalid maxAgeMs=NaN cannot prove freshness (0.266692ms)
+✔ invalid maxAgeMs=Infinity cannot prove freshness (0.232866ms)
+✔ invalid maxAgeMs=-Infinity cannot prove freshness (1.842198ms)
+✔ invalid maxAgeMs=-1 cannot prove freshness (0.252316ms)
+✔ invalid minRevision=NaN cannot prove freshness (0.229361ms)
+✔ invalid minRevision=Infinity cannot prove freshness (0.288894ms)
+✔ invalid minRevision=-Infinity cannot prove freshness (2.279265ms)
+✔ invalid minRevision=-1 cannot prove freshness (2.82818ms)
+✔ invalid minRevision=0.5 cannot prove freshness (0.188496ms)
+✔ fresh snapshot is accepted (0.316465ms)
+✔ old revision is rejected (1.0872ms)
+✔ old observation is rejected (0.935246ms)
+✔ an unchanged archive never inherits its enclosing repository's commit, while its own checkout reports HEAD (3243.532343ms)
+ℹ tests 64
+ℹ suites 0
+ℹ pass 64
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4777.995016

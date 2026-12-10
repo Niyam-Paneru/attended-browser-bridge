@@ -16,6 +16,22 @@ let initializing = true;
 let pollingGeneration = 0;
 let config = null;
 let storageAvailable = true;
+let storageBlocked = false;
+let storageRead = false;
+let observedStorage = null;
+
+function validOperation(saved) {
+  return saved && typeof saved.operationId === "string" && /^[a-zA-Z0-9_-]{8,80}$/.test(saved.operationId)
+    && typeof saved.summary === "string" && saved.summary.length <= 160
+    && modes.has(saved.mode) && typeof saved.started === "boolean"
+    && (!saved.started || Boolean(saved.summary.trim()));
+}
+
+function blockStorage() {
+  storageAvailable = false;
+  storageBlocked = true;
+  message("The saved operation could not be safely retained. Its stored bytes have been left unchanged. Restore a known operation ID below. Reload first if storage access was denied or the record changed elsewhere. No new write will be sent while recovery is needed.", true);
+}
 
 function message(text, error = false) {
   const element = $(error ? "error" : "notice");
@@ -23,27 +39,39 @@ function message(text, error = false) {
   element.hidden = !text;
 }
 
-function saveOperation() {
+function saveOperation({ recovery = false } = {}) {
   try {
-    localStorage.setItem(storageKey, JSON.stringify(operation));
+    // A comparison detects intervening changes; it is not an atomic multi-tab lock.
+    if (!storageRead || (storageBlocked && !recovery) || localStorage.getItem(storageKey) !== observedStorage) {
+      blockStorage();
+      return false;
+    }
+    const next = JSON.stringify(operation);
+    localStorage.setItem(storageKey, next);
+    observedStorage = next;
     storageAvailable = true;
+    storageBlocked = false;
     return true;
   } catch {
-    storageAvailable = false;
-    message("This browser cannot retain the operation ID. Enable local storage before submitting so a refresh can recover the same operation.", true);
+    blockStorage();
     return false;
   }
 }
 
 function recoverOperation() {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved && typeof saved.operationId === "string" && /^[a-zA-Z0-9-]{8,80}$/.test(saved.operationId)
-      && typeof saved.summary === "string" && modes.has(saved.mode) && typeof saved.started === "boolean") return saved;
+    observedStorage = localStorage.getItem(storageKey);
+    storageRead = true;
+    if (observedStorage !== null) {
+      const saved = JSON.parse(observedStorage);
+      if (!validOperation(saved)) throw new Error("invalid_saved_operation");
+      return { operationId: saved.operationId, summary: saved.summary, mode: saved.mode, started: saved.started };
+    }
+    return { operationId: crypto.randomUUID(), summary: defaultSummary, mode: "timeout-after-save", started: false };
   } catch {
-    // Corrupt browser preferences are never evidence of a server outcome.
+    blockStorage();
+    return { operationId: "", summary: "", mode: "timeout-after-save", started: false };
   }
-  return { operationId: crypto.randomUUID(), summary: defaultSummary, mode: "timeout-after-save", started: false };
 }
 
 async function request(path, body) {
@@ -72,18 +100,21 @@ async function request(path, body) {
 function operationPath() { return `/api/operations/${encodeURIComponent(operation.operationId)}`; }
 
 function updateControls() {
-  $("summary").disabled = initializing || operation.started || busy;
-  $("mode").disabled = initializing || operation.started || busy;
+  $("summary").disabled = initializing || storageBlocked || operation.started || busy;
+  $("mode").disabled = initializing || storageBlocked || operation.started || busy;
   $("submit-ticket").disabled = initializing || operation.started || busy || !storageAvailable;
   $("verify-result").disabled = initializing || !operation.started || busy;
-  $("retry-write").disabled = initializing || !operation.started || busy;
-  $("readback-fault").disabled = initializing || busy;
-  $("new-example").disabled = initializing || busy;
+  $("retry-write").disabled = initializing || storageBlocked || !operation.started || busy;
+  $("readback-fault").disabled = initializing || storageBlocked || busy;
+  $("new-example").disabled = initializing || storageBlocked || busy;
   $("run-demo").disabled = initializing || busy || operation.started || !storageAvailable;
   $("run-demo").textContent = guided ? "Running local demo…" : "› Run short demo";
-  $("operation-id").textContent = operation.operationId;
+  $("operation-id").textContent = operation.operationId || "Recovery required";
+  $("storage-recovery").hidden = !storageBlocked;
+  $("recover-operation").disabled = initializing || busy;
+  $("recovery-id").disabled = initializing || busy;
   $("mode-description").textContent = descriptions[operation.mode];
-  $("submit-ticket").textContent = busy && !latest ? "Sending one request…" : operation.started ? "Operation ID retained" : "Submit one ticket →";
+  $("submit-ticket").textContent = busy && !latest ? "Processing…" : operation.started ? "Submission locked" : "Submit one ticket →";
 }
 
 function phase(id, state, detail) {
@@ -139,10 +170,15 @@ function render(data = latest) {
   $("count-saved").textContent = counts.savedTickets ?? 0;
   $("count-rejected").textContent = counts.rejectedTickets ?? 0;
   $("count-duplicates").textContent = counts.duplicateRequests ?? 0;
-  const state = data?.state || (operation.started ? "ambiguous" : "new");
+  const state = data?.state || (storageBlocked && !operation.operationId ? "recovery" : operation.started ? "ambiguous" : "new");
   const badge = $("state-badge");
   badge.className = `state-badge ${state === "new" ? "ready" : state}`;
-  if (state === "committed") {
+  if (state === "recovery") {
+    badge.textContent = "Recovery required";
+    $("evidence-title").textContent = "The previous operation is unknown.";
+    $("state-explanation").textContent = "The browser record could not be read. A fresh ID would hide the earlier attempt. Restore its ID to look up the server record without submitting a ticket.";
+    for (const id of ["posts", "saved", "rejected", "duplicates"]) $("count-" + id).textContent = "—";
+  } else if (state === "committed") {
     badge.textContent = "Verified saved";
     $("evidence-title").textContent = "One ticket. Verified.";
     $("state-explanation").textContent = "A separate readback matched this operation and its exact payload. Repeating the same write stays blocked.";
@@ -196,6 +232,7 @@ function startPolling() {
 }
 
 async function attempt() {
+  if (storageBlocked) throw new Error("Restore the saved operation before attempting a write.");
   if (!operation.started) {
     if (!$("ticket-form").reportValidity()) throw new Error("Enter a ticket summary before submitting.");
     operation.summary = $("summary").value.trim();
@@ -231,7 +268,7 @@ async function act(action) {
     await action();
   } catch (error) {
     const detail = error.name === "AbortError" ? "The local bridge did not reply before the page’s deadline." : error.message;
-    message(`${detail} The current operation ID is retained. Inspect or verify this operation before trying the same write again.`, true);
+    message(`${detail} No automatic retry was made. Verify the existing operation or use recovery before another write.`, true);
     try {
       const data = await request(operationPath());
       render(data);
@@ -297,11 +334,13 @@ $("run-demo").addEventListener("click", () => {
 });
 
 $("new-example").addEventListener("click", () => {
-  if (busy) return;
+  if (busy || storageBlocked) return;
   if (operation.started && latest?.state !== "committed" && latest?.state !== "rejected"
     && !window.confirm("This operation is still unresolved. A new example creates a different ticket with a new ID; it does not retry or resolve this one. Continue?")) return;
   pollingGeneration++;
+  const previousOperation = operation;
   operation = { operationId: crypto.randomUUID(), summary: defaultSummary, mode: "timeout-after-save", started: false };
+  if (!saveOperation()) { operation = previousOperation; render(); return; }
   latest = null;
   $("summary").value = operation.summary;
   $("mode").value = operation.mode;
@@ -309,7 +348,6 @@ $("new-example").addEventListener("click", () => {
   $("record-details").open = false;
   message("New operation ID created. Earlier server records remain in the local data directory.");
   message("", true);
-  saveOperation();
   render();
 });
 
@@ -322,16 +360,52 @@ $("summary").addEventListener("input", () => {
   if (operation.started) return;
   operation.summary = $("summary").value;
   saveOperation();
+  render();
 });
 $("download-evidence").addEventListener("click", event => {
   if (event.currentTarget.getAttribute("aria-disabled") === "true") event.preventDefault();
+});
+
+$("recovery-form").addEventListener("submit", event => {
+  event.preventDefault();
+  if (busy || initializing || !$("recovery-form").reportValidity()) return;
+  const id = $("recovery-id").value.trim();
+  if (!/^[a-zA-Z0-9_-]{8,80}$/.test(id)) return;
+  busy = true;
+  updateControls();
+  void (async () => {
+    const previous = operation;
+    try {
+      // This is a lookup only. A 404 never authorizes a new submission.
+      const data = await request(`/api/operations/${encodeURIComponent(id)}`);
+      const recovered = { operationId: data.operation?.operationId, summary: data.operation?.summary,
+        mode: data.operation?.mode, started: true };
+      if (recovered.operationId !== id || !validOperation(recovered)) throw new Error("The server returned a mismatched operation.");
+      operation = recovered;
+      if (!saveOperation({ recovery: true })) {
+        operation = previous;
+        throw new Error("The recovered ID could not be saved. Reload after restoring storage access; the previous record is unchanged.");
+      }
+      latest = null;
+      $("summary").value = operation.summary;
+      $("mode").value = operation.mode;
+      message("", true);
+      render(data);
+      message("Restored the existing operation from a read-only lookup. No ticket was submitted. Use Verify saved result if its outcome is unresolved.");
+    } catch (error) {
+      message(`${error.message} Recovery remains blocked; no ticket was submitted.`, true);
+    } finally {
+      busy = false;
+      render();
+    }
+  })();
 });
 
 async function initialize() {
   operation = recoverOperation();
   $("summary").value = operation.summary;
   $("mode").value = operation.mode;
-  saveOperation();
+  if (!storageBlocked) saveOperation();
   render();
   try {
     config = await request("/api/config");
@@ -345,9 +419,13 @@ async function initialize() {
       message("Restored the same operation ID and read its server state. No write was sent during page recovery.");
     }
   } catch (error) {
-    message(error.status === 404
-      ? "This browser remembers an operation that this data directory does not contain. Its ID is retained; no write was sent during recovery."
-      : "The local service could not be read. Check that npm start is running, then reload this page. The operation ID is retained.", true);
+    let detail = "The local service could not be read. Check that npm start is running, then reload this page. The operation ID is retained.";
+    if (storageBlocked) {
+      detail = "The local service could not be read, and browser storage still needs recovery. Restore access and reload. No ticket was submitted during recovery.";
+    } else if (error.status === 404) {
+      detail = "The local lookup was unavailable. Its operation ID is retained; no write was sent during recovery.";
+    }
+    message(detail, true);
   } finally {
     initializing = false;
     updateControls();

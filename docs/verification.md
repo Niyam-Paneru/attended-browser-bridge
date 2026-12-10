@@ -1,5 +1,7 @@
 # Verification record
 
+Latest candidate: [10 December storage-recovery checks](#browser-operation-recovery--10-december-2026). Earlier receipts below remain tied to their original source; they do not attest the new recovery UI.
+
 ## What was checked
 
 The brief: make this repository a complete public portfolio demo with a local form/server, a response timeout after a successful write, result verification, duplicate prevention, a clear timeline, meaningful failure tests, easy setup, a short demo, zero cost, and verifiable claims.
@@ -77,3 +79,20 @@ Actual per-run provider usage was unreported (`null`), so it is not claimed as m
 - Remote CI and deployment are intentionally not required. CircleCI is opt-in and was not used for these results.
 
 Primary API references: [Node HTTP request destruction and timeout semantics](https://nodejs.org/api/http.html#requestdestroyerror) and [Playwright route.fetch retry/redirect controls](https://playwright.dev/docs/api/class-route#route-fetch). Runtime behavior is checked by the included tests rather than inferred solely from those documents.
+
+
+## Browser operation recovery — 10 December 2026
+
+Base `f8446ed2c886dbdda68992aaabc40b768982100b` silently replaced `{damaged-record` with a new ID on reload, enabled Submit and displayed Ready. A real Chromium reproduction is retained in [before.json](evidence/browser-recovery-20261210/before.json). The candidate preserves damaged/unsupported records and blocks new writes until explicit recovery of a known ID through a read-only lookup. Server operations, durable ledgers and target transport are unchanged.
+
+The checked candidate passes 64 Node tests, the real HTTP timeout/restart proof, 9 existing browser UI groups, 9 new browser recovery groups, and 14 native-form scenarios across 22 executor processes with zero duplicate target POSTs. These are distinct suites, not a combined test score. Receipts and source manifests live in [the evidence directory](evidence/browser-recovery-20261210/). Commands: `npm test`, `npm run demo`, `npm run test:ui`, `npm run test:recovery`, `npm run demo:browser`.
+
+Local environment: Linux, Node 24.22.3, Playwright 1.62.1, Chromium 143.0.7499.0. The system Chromium wrapper lacked its binary and Playwright CDN returned HTTP 403; a temporary `@sparticuz/chromium@143.0.4` test installation supplied Chromium. This is test infrastructure only, not an application dependency. A real recovery-page screenshot was visually inspected; recovery controls were also checked at widths 320, 390 and 1280. Windows/macOS execution, power-loss durability, hostile local edits and atomic multi-tab coordination remain UNVERIFIED.
+
+Review was performed by the implementing agent, not an independent reviewer. The candidate is a draft PR on `fix/browser-operation-recovery-20261210`; no merge or hosted release. No cloud compute job or paid service was started. Browser/server/worker test processes terminate in their finalizers. Next review the exact PR and run the documented checks on Windows before claiming that platform tested.
+
+The [WHATWG Web Storage contract](https://html.spec.whatwg.org/multipage/webstorage.html) explicitly warns against assuming a cross-context lock and specifies storage read/write exceptions. No upstream implementation code or crawler retry library was copied.
+
+### Focused follow-up review
+
+A config lookup returning HTTP 404 during a denied browser-storage read incorrectly displayed a retained-ID message. Storage recovery now takes precedence. When another tab changes the saved operation, the page disables the retry control as well as blocking dispatch. The [recovery receipt](evidence/recovery-review-20261210/recovery.json) and [UI receipt](evidence/recovery-review-20261210/ui.json) cover the changed source on Linux Chromium. The earlier 64 core tests, native-form and timeout receipts above retain their original source identities. Windows acceptance requires a completed Windows job with its own logs.

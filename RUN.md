@@ -24,6 +24,14 @@ Open **http://127.0.0.1:4173** and click **Run short demo**. Watch the ticket co
 
 Try **Challenge the readback** with a mismatched result. The operation stays unresolved. **New example** starts a different operation. The guarantee covers one server, the same operation ID and retained local storage.
 
+### Recover a damaged browser record
+
+If the saved browser record cannot be read, the page now shows **Recovery required**, preserves those bytes, and disables new submissions. Paste the existing operation ID from an earlier evidence download or server record into **Restore from server**. This performs only a GET. If the operation is still unresolved, use **Verify saved result** next; recovery does not resend the ticket.
+
+A missing or mismatched lookup leaves recovery blocked. If storage access was denied or another tab changed the record, restore access and reload before recovery. A failed save preserves the earlier stored bytes. The pre-write comparison is best effort; simultaneous tabs and malicious local-storage edits are not a supported transaction model. Losing both the browser record and its original ID still requires manual inspection of `.demo-data/ops/`; the page does not guess an ID or fabricate a fresh retry.
+
+Run `npm run test:recovery -- recovery-evidence.json` after the optional browser setup below. It covers damaged records, denied reads, failed persistence, absent/mismatched lookup, intervening changes, recovered IDs, and narrow-screen recovery controls. See [the current recovery evidence](docs/verification.md#browser-operation-recovery--10-december-2026).
+
 ### Reproduce the proof
 
 ```sh

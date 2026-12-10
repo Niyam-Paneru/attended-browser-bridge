@@ -37,6 +37,15 @@
 
       <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
       <div id="error" class="error" role="alert" hidden></div>
+      <section id="storage-recovery" class="notice" aria-labelledby="recovery-title" hidden>
+        <h2 id="recovery-title">Restore an existing operation</h2>
+        <p>Paste its ID from a previous evidence download or saved server record. This only reads the existing operation; it does not submit a ticket. If browser storage access is blocked, restore access and reload first.</p>
+        <form id="recovery-form">
+          <label for="recovery-id">Existing operation ID</label>
+          <input id="recovery-id" type="text" minlength="8" maxlength="80" pattern="[a-zA-Z0-9_\-]{8,80}" required autocomplete="off" spellcheck="false">
+          <button id="recover-operation" class="button outline" type="submit">Restore from server</button>
+        </form>
+      </section>
       <noscript><p class="error">Enable JavaScript to run this interactive demo. The repository also includes a command-line demonstration.</p></noscript>
 
       <section class="workbench" aria-label="Write recovery demonstration">
